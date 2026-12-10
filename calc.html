@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>근로자 급여계산기</title>
+<style>
+  :root{
+    --bg:#f5f4f0; --card:#ffffff; --ink:#1d2327; --sub:#5f6b73; --line:#e3e1da;
+    --acc:#1f6f5c; --acc-soft:#e4f1ed; --warn:#9a5b00; --warn-soft:#fff4e0; --danger:#b3261e;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+  header{padding:12px 4px 18px}
+  header h1{margin:0 0 6px;font-size:26px;letter-spacing:-0.02em}
+  header p{margin:0;color:var(--sub);font-size:15px}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e9e7e0;padding:5px;border-radius:14px;margin-bottom:16px}
+  .tab{border:0;background:transparent;padding:13px 8px;border-radius:10px;font-size:16px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}
+  .tab[aria-selected="true"]{background:var(--card);color:var(--acc);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin-bottom:14px}
+  .card h2{margin:0 0 14px;font-size:17px}
+  .field{margin-bottom:20px}
+  .field:last-child{margin-bottom:0}
+  .field label.t{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:15px;margin-bottom:7px}
+  .num{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;padding:0 6px;flex:none}
+  .hint{margin:6px 0 0;font-size:13px;color:var(--sub)}
+  .hint.em{color:var(--acc);font-weight:600}
+  .inp{display:flex;align-items:center;gap:8px}
+  input[type=number]{width:100%;font-size:18px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;color:var(--ink)}
+  input[type=number]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+  .unit{color:var(--sub);font-size:15px;white-space:nowrap}
+  .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+  .seg button{padding:12px 8px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer;font-family:inherit}
+  .seg button[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .chip{padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:15px;font-weight:600;color:var(--sub);cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{border-color:var(--danger);background:#fdecea;color:var(--danger)}
+  .auto{background:var(--acc-soft);border-radius:10px;padding:13px 14px;font-size:15px}
+  .auto b{font-size:19px;color:var(--acc)}
+  .notice{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:11px 13px;font-size:13.5px;margin-top:10px}
+  .wk{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;margin-bottom:12px}
+  .wk .wl{font-weight:700;font-size:15px}
+  .wk .wr{display:grid;gap:8px}
+  .wk .seg button{padding:9px 6px;font-size:14px}
+  .result{border:2px solid var(--acc)}
+  .result h2{color:var(--acc)}
+  .big{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+  .big:first-of-type{border-top:0;padding-top:0}
+  .big .k{font-weight:700}
+  .big .v{font-size:22px;font-weight:800}
+  .big.final{background:var(--acc);color:#fff;border-radius:12px;padding:16px 16px;margin-top:12px;border:0}
+  .big.final .v{font-size:28px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+  th,td{padding:10px 6px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  td:not(:first-child){white-space:nowrap}
+  @media (max-width:420px){table{font-size:13.5px} th,td{padding:9px 3px}}
+  th{font-size:13px;color:var(--sub);font-weight:600}
+  tr.sum td{font-weight:800;border-bottom:0;border-top:2px solid var(--ink)}
+  td.zero{color:var(--sub)}
+  .rows{margin:0;padding:0;list-style:none}
+  .rows li{display:flex;justify-content:space-between;padding:7px 0;font-size:15px}
+  .rows li span:first-child{color:var(--sub)}
+  details{margin-top:6px}
+  summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--acc);padding:6px 0}
+  .rg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .rg label{font-size:13px;color:var(--sub);display:block;margin-bottom:4px}
+  .rg input{font-size:16px;padding:9px 10px}
+  .cta{background:#fff8e6;border:1px solid #f0dca8;border-radius:12px;padding:14px;font-size:14.5px;margin-top:14px}
+  .foot{font-size:12.5px;color:var(--sub);margin-top:18px;line-height:1.65}
+  .empty{color:var(--sub);text-align:center;padding:18px 0;font-size:15px}
+  .brand{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin-bottom:12px}
+  .brand .s{font-size:13px;color:var(--sub);margin:0 0 4px}
+  .brand .n{font-size:22px;font-weight:800;margin:0;letter-spacing:-0.02em;color:var(--ink)}
+  .sns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .sns a{display:block;text-align:center;padding:13px 6px;border-radius:10px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+  .sns a.yt{background:#FF0000}
+  .sns a.ig{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)}
+  .sns a:active{opacity:.85}
+  .edu{display:block;text-decoration:none;color:#fff;background:var(--acc);border-radius:16px;padding:16px 18px;margin-bottom:16px}
+  .edu .s{display:block;font-size:13px;opacity:.9}
+  .edu .n{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:800;color:#fff;margin-top:3px}
+  .site{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;padding:22px 22px;background:#1d2327;color:#fff;border-radius:16px;text-decoration:none;font-size:19px;font-weight:800;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .site small{display:block;font-size:14px;font-weight:600;opacity:.85;margin-top:2px}
+  .site .ar{flex:none;width:40px;height:40px;border-radius:20px;background:#fff;color:#1d2327;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .site:active{opacity:.9}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <p class="s">어반트랜드 대표 오공원장의</p>
+    <p class="n">미용실연구소</p>
+    <div class="sns">
+      <a class="yt" href="https://www.youtube.com/@미용실연구소" target="_blank" rel="noopener">유튜브 바로가기</a>
+      <a class="ig" href="https://www.instagram.com/urbantrend_ohkong/" target="_blank" rel="noopener">인스타그램 바로가기</a>
+    </div>
+  </div>
+  <a class="edu" href="https://urbanteam50.github.io/urbantrend-edu/" target="_blank" rel="noopener">
+    <span class="s">오공원장의 경영 · 세무 · 노무 · 마케팅 교육</span>
+    <span class="n"><span>교육보러가기</span><span>&rarr;</span></span>
+  </a>
+  <header>
+    <h1>근로자 급여계산기</h1>
+    <p>내가 일한 만큼, 주휴수당과 4대보험까지 반영한 실수령액을 확인해 보세요.</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-m" role="tab" aria-selected="true">월급 계산하기</button>
+    <button class="tab" id="tab-w" role="tab" aria-selected="false">주급 계산하기</button>
+  </div>
+
+  <!-- 공통 설정 -->
+  <div class="card">
+    <details>
+      <summary>요율 직접 확인·수정하기</summary>
+      <p class="hint">법이 바뀌거나 사업장에 적용되는 요율이 다르면 여기서 고칠 수 있어요. (% 단위)</p>
+      <div class="rg">
+        <div><label for="r_nps">국민연금 (근로자 부담)</label><input type="number" id="r_nps" step="0.001"></div>
+        <div><label for="r_health">건강보험 (근로자 부담)</label><input type="number" id="r_health" step="0.001"></div>
+        <div><label for="r_ltc">장기요양 (건강보험료 대비)</label><input type="number" id="r_ltc" step="0.01"></div>
+        <div><label for="r_emp">고용보험 (근로자 부담)</label><input type="number" id="r_emp" step="0.01"></div>
+        <div><label for="r_empEr">고용보험 (사업주 부담, 직능 포함)</label><input type="number" id="r_empEr" step="0.01"></div>
+        <div><label for="r_sj">산재보험 (사업주 전액)</label><input type="number" id="r_sj" step="0.01"></div>
+      </div>
+    </details>
+  </div>
+
+  <!-- 월급 -->
+  <section id="pane-m">
+    <div class="card">
+      <h2>근무 조건 입력</h2>
+
+      <div class="field">
+        <label class="t"><span class="num">1</span>하루 근무시간</label>
+        <div class="inp"><input type="number" id="dayH" inputmode="decimal" min="0" max="24" step="0.5" placeholder="예) 8"><span class="unit">시간</span></div>
+        <p class="hint em">휴게시간은 근로시간에서 제외됩니다. 휴게시간을 뺀 '실제 일한 시간'만 입력하세요.</p>
+      </div>
+
+      <div class="field">
+        <label class="t"><span class="num">2</span>한 주에 며칠 근무하나요?</label>
+        <div class="inp"><input type="number" id="days" inputmode="decimal" min="0" max="7" step="0.5" placeholder="예) 5"><span class="unit">일</span></div>
+      </div>
+
+      <div class="field">
+        <label class="t"><span class="num">3</span>한 주 기본 근로시간</label>
+        <div class="auto" id="baseOut">하루 근무시간 × 근무일수</div>
+      </div>
+
+      <div class="field">
+        <label class="t"><span class="num">4</span>빠진 시간 <span class="unit" style="font-weight:400">(한 주 기준)</span></label>
+        <div class="inp"><input type="number" id="miss" inputmode="decimal" min="0" step="0.5" placeholder="0"><span class="unit">시간</span></div>
+        <p class="hint">요일마다 근무시간이 다르다면 평균으로 입력하고, 평균보다 적게 일한 시간을 여기에 넣어요. 예) 하루 5시간 × 4일 = 20시간인데 하루는 4시간만 일했다면 1 입력 → 19시간</p>
+      </div>
+
+      <div class="field">
+        <label class="t"><span class="num">5</span>더한 시간 <span class="unit" style="font-weight:400">(한 주 기준)</span></label>
+        <div class="inp"><input type="number" id="extra" inputmode="decimal" min="0" step="0.5" placeholder="0"><span class="unit">시간</span></div>
+        <p class="hint">휴게시간을 못 쉬었거나, 남아서 연장근무를 한 시간이에요. 5인 이상 사업장은 이 시간에 1.5배 가산수당이 붙어요.</p>
+      </div>
+
+      <div class="field">
+        <label class="t"><span class="num">6</span>사업장 근로자 수</label>
+        <div class="seg" id="sizeSeg">
+          <button type="button" data-s="big" aria-pressed="true">5인 이상</button>
+          <button type="button" data-s="small" aria-pressed="false">5인 미만</button>
+        </div>
+        <p class="hint" id="sizeHint">더한 시간에 1.5배 가산수당을 적용해요.</p>
+      </div>
+
+      <div class="field">
+        <label class="t"><span class="num">7</span>시급</label>
+        <div class="inp"><input type="number" id="wage" inputmode="numeric" min="0" step="10" placeholder="시급을 입력하세요"><span class="unit">원</span></div>
+        <p class="hint" id="wageHint"></p>
+      </div>
+
+      <div class="field">
+        <label class="t"><span class="num">8</span>이번 달 결근·지각이 있었나요?</label>
+        <div class="seg" id="absSeg">
+          <button type="button" data-a="no" aria-pressed="true">없어요 (만근)</button>
+          <button type="button" data-a="yes" aria-pressed="false">있어요</button>
+        </div>
+        <div id="weekPick" hidden>
+          <p class="hint">결근·지각이 있었던 주를 모두 눌러 주세요. 해당 주는 주휴수당이 빠져요.</p>
+          <div class="chips" id="weekChips"></div>
+        </div>
+      </div>
+      <div id="notice-m"></div>
+    </div>
+
+    <div class="card result" id="res-m"></div>
+  </section>
+
+  <!-- 주급 -->
+  <section id="pane-w" hidden>
+    <div class="card">
+      <h2>주별 근무 입력</h2>
+      <p class="hint" style="margin-top:-6px;margin-bottom:14px">일한 주만 입력하세요. 각 주의 실제 근로시간(휴게시간 제외)을 넣고, 주휴수당 포함 여부를 선택해요.</p>
+      <div id="weekRows"></div>
+      <div class="field" style="margin-top:6px">
+        <label class="t">시급</label>
+        <div class="inp"><input type="number" id="wage2" inputmode="numeric" min="0" step="10" placeholder="시급을 입력하세요"><span class="unit">원</span></div>
+        <p class="hint" id="wageHint2"></p>
+      </div>
+      <div id="notice-w"></div>
+    </div>
+    <div class="card result" id="res-w"></div>
+  </section>
+
+  <div class="cta">
+    계산이 끝나면 결과 화면을 사업주에게 보여 주고, <b>일한 만큼의 급여를 정확하게 계산해 달라고 요청</b>해 보세요.
+  </div>
+
+  <p class="foot">
+    · 이 계산기는 참고용입니다. 실제 4대보험료는 사업장이 신고한 보수월액에 따라 달라질 수 있고, 10원 미만은 절사해 계산했어요.<br>
+    · 소득세·지방소득세는 반영하지 않았어요. 이 금액은 '4대보험 공제 후 금액'입니다.<br>
+    · 월 환산은 1주 = 4.345주, 주휴수당은 기본 근로시간 × 1.2 방식으로 계산했어요. 주 15시간 미만은 주휴수당 대상이 아니라 제외해요.<br>
+    · 산재보험은 사업주가 전액 부담하며 근로자 공제는 없어요. 사업주 요율은 업종마다 달라 평균값을 기본으로 넣었어요.<br>
+    · 2026년 최저임금 10,320원, 2027년 최저임금 10,700원 / 2026년 요율 기준 국민연금 9.5%·건강보험 7.19%·장기요양 건보료의 13.14%, 2027년 국민연금 10%·건강보험 7.19%·장기요양 건보료의 13.90%. 2027년 고용보험·산재보험은 2026년과 같다고 가정했어요.<br>
+  </p>
+  <a class="site" href="http://www.urbantrend.kr/friends.html" target="_blank" rel="noopener"><span>어반트랜드 홈페이지<small>(가맹안내)</small></span><span class="ar">&rarr;</span></a>
+</div>
+
+<script>
+/* ============ 계산 로직 (화면과 분리) ============ */
+var RATES = {
+  2026:{ min:10320, nps:4.75,  health:3.595, ltc:13.14, emp:0.9, empEr:1.15, sj:1.47, npsMin:410000, npsMax:6590000 },
+  2027:{ min:10700, nps:5.0,   health:3.595, ltc:13.90, emp:0.9, empEr:1.15, sj:1.47, npsMin:410000, npsMax:6590000 }
+};
+var WEEKS_PER_MONTH = 4.345;
+
+function floor10(x){ return Math.floor(x/10 + 1e-9) * 10; }
+function floor1000(x){ return Math.floor(x/1000 + 1e-9) * 1000; }
+
+/* 4대보험: gross(월 급여) → 항목별 근로자/사업주 부담 */
+function insurance(gross, r){
+  var npsBase = floor1000(Math.min(Math.max(gross, r.npsMin), r.npsMax));
+  if (gross <= 0) npsBase = 0;
+  var nps  = floor10(npsBase * r.nps / 100);
+  var npsEr = nps;
+  var health = floor10(gross * r.health / 100);
+  var healthEr = health;
+  var ltc = floor10(health * r.ltc / 100);
+  var ltcEr = ltc;
+  var emp = floor10(gross * r.emp / 100);
+  var empEr = floor10(gross * r.empEr / 100);
+  var sjEr = floor10(gross * r.sj / 100);
+  var worker = nps + health + ltc + emp;
+  var employer = npsEr + healthEr + ltcEr + empEr + sjEr;
+  return {
+    nps:[nps,npsEr], health:[health,healthEr], ltc:[ltc,ltcEr],
+    emp:[emp,empEr], sj:[0,sjEr], worker:worker, employer:employer
+  };
+}
+
+/* 월급 계산 */
+function calcMonthly(o){
+  var base = (o.dayH||0) * (o.days||0);
+  var sojung = Math.max(0, base - (o.miss||0));
+  var mult = o.big ? 1.5 : 1;
+  var W = sojung + (o.extra||0) * mult;
+  var juhyu = sojung >= 15 ? 0.2 : 0;           // 주 15시간 미만은 주휴수당 없음
+  var k = Math.min(o.absWeeks||0, 5);
+  var workHours = Math.round(W * WEEKS_PER_MONTH);
+  var juhyuHours = Math.round(juhyu * W * Math.max(0, WEEKS_PER_MONTH - k));
+  var monthHours = workHours + juhyuHours;
+  var workPay = workHours * o.wage;
+  var juhyuPay = juhyuHours * o.wage;
+  var gross = workPay + juhyuPay;
+  var ins = insurance(gross, o.rates);
+  return { base:base, sojung:sojung, W:W, juhyu:juhyu, workHours:workHours, juhyuHours:juhyuHours,
+           monthHours:monthHours, workPay:workPay, juhyuPay:juhyuPay, gross:gross, ins:ins,
+           net: gross - ins.worker };
+}
+
+/* 주급 계산: weeks = [{h:시간, inc:true/false}] */
+function calcWeekly(weeks, wage, rates){
+  var rows = weeks.map(function(w){
+    var h = w.h || 0;
+    var canJuhyu = h >= 15;
+    var inc = !!w.inc && canJuhyu;
+    var work = Math.round(h * wage);
+    var jh = inc ? Math.round(h * 0.2 * wage) : 0;
+    return { h:h, inc:inc, blocked: !!w.inc && !canJuhyu && h > 0, work:work, juhyu:jh, pay:work+jh };
+  });
+  var gross = rows.reduce(function(a,r){return a+r.pay;},0);
+  var ins = insurance(gross, rates);
+  return { rows:rows, gross:gross, ins:ins, net: gross - ins.worker };
+}
+
+/* ============ 화면 ============ */
+if (typeof document !== 'undefined') (function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var won = function(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var num = function(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
+
+  var today = new Date();
+  var state = { year: (today.getFullYear() >= 2027 ? 2027 : 2026), big:true, abs:false, weeks:{}, wInc:[true,true,true,true,true], wageTouched:false };
+
+  function setRatesInputs(){
+    var r = RATES[state.year];
+    $('r_nps').value = r.nps; $('r_health').value = r.health; $('r_ltc').value = r.ltc;
+    $('r_emp').value = r.emp; $('r_empEr').value = r.empEr; $('r_sj').value = r.sj;
+  }
+  function curRates(){
+    var base = RATES[state.year];
+    return { nps:num('r_nps'), health:num('r_health'), ltc:num('r_ltc'), emp:num('r_emp'),
+             empEr:num('r_empEr'), sj:num('r_sj'), npsMin:base.npsMin, npsMax:base.npsMax };
+  }
+  function applyYear(){
+    setRatesInputs();
+    wageHints();
+    render();
+  }
+  function wageHints(){
+    $('wageHint').textContent = '';
+    $('wageHint2').textContent = '';
+    var w = num('wage'), min = RATES[state.year].min;
+    if (w > 0 && w < min){
+      var m = '<b style="color:#b3261e">입력한 시급이 ' + state.year + '년 최저임금(' + min.toLocaleString('ko-KR') + '원)보다 낮아요.</b>';
+      $('wageHint').innerHTML = m; $('wageHint2').innerHTML = m;
+    }
+  }
+
+  /* 탭 */
+  function showTab(m){
+    $('pane-m').hidden = !m; $('pane-w').hidden = m;
+    $('tab-m').setAttribute('aria-selected', m); $('tab-w').setAttribute('aria-selected', !m);
+  }
+  $('tab-m').onclick = function(){ showTab(true); };
+  $('tab-w').onclick = function(){ showTab(false); };
+
+  ['r_nps','r_health','r_ltc','r_emp','r_empEr','r_sj'].forEach(function(id){ $(id).oninput = render; });
+
+  /* 사업장 규모 */
+  document.querySelectorAll('#sizeSeg button').forEach(function(b){
+    b.onclick = function(){
+      state.big = b.dataset.s === 'big';
+      document.querySelectorAll('#sizeSeg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      $('sizeHint').textContent = state.big ? '더한 시간에 1.5배 가산수당을 적용해요.' : '5인 미만 사업장은 가산수당이 적용되지 않아요.';
+      render();
+    };
+  });
+  /* 결근·지각 */
+  document.querySelectorAll('#absSeg button').forEach(function(b){
+    b.onclick = function(){
+      state.abs = b.dataset.a === 'yes';
+      document.querySelectorAll('#absSeg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      $('weekPick').hidden = !state.abs;
+      render();
+    };
+  });
+  var chips = $('weekChips');
+  for (var i=1;i<=5;i++){ (function(i){
+    var c = document.createElement('button'); c.type='button'; c.className='chip'; c.textContent = i + '주차';
+    c.setAttribute('aria-pressed','false');
+    c.onclick = function(){ state.weeks[i] = !state.weeks[i]; c.setAttribute('aria-pressed', String(!!state.weeks[i])); render(); };
+    chips.appendChild(c);
+  })(i); }
+
+  /* 주급 행 */
+  var wr = $('weekRows');
+  for (var j=0;j<5;j++){ (function(j){
+    var row = document.createElement('div'); row.className='wk';
+    row.innerHTML = '<div class="wl">' + (j+1) + '주차</div><div class="wr">' +
+      '<div class="inp"><input type="number" id="wh'+j+'" inputmode="decimal" min="0" step="0.5" placeholder="실근로시간"><span class="unit">시간</span></div>' +
+      '<div class="seg" data-j="'+j+'"><button type="button" data-v="1" aria-pressed="true">주휴수당 포함</button><button type="button" data-v="0" aria-pressed="false">미포함</button></div></div>';
+    wr.appendChild(row);
+    row.querySelectorAll('.seg button').forEach(function(b){
+      b.onclick = function(){
+        state.wInc[j] = b.dataset.v === '1';
+        row.querySelectorAll('.seg button').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+        render();
+      };
+    });
+    $('wh'+j).oninput = render;
+  })(j); }
+
+  ['dayH','days','miss','extra'].forEach(function(id){ $(id).oninput = render; });
+  $('wage').oninput = function(){ state.wageTouched = true; wageHints(); render(); };
+  $('wage2').oninput = function(){ state.wageTouched = true; $('wage').value = $('wage2').value; wageHints(); render(); };
+  $('wage').addEventListener('input', function(){ $('wage2').value = $('wage').value; });
+
+  /* 결과 표 */
+  function insTable(ins){
+    function row(name, a, note){
+      return '<tr><td>' + name + (note?'<br><span style="font-size:12px;color:#5f6b73">'+note+'</span>':'') + '</td><td'+(a[0]===0?' class="zero"':'')+'>' + won(a[0]) + '</td><td>' + won(a[1]) + '</td></tr>';
+    }
+    return '<table><thead><tr><th>항목</th><th>근로자 부담</th><th>사업주 부담</th></tr></thead><tbody>' +
+      row('국민연금', ins.nps) + row('건강보험', ins.health) + row('장기요양', ins.ltc) +
+      row('고용보험', ins.emp) + row('산재보험', ins.sj, '사업주 전액 부담') +
+      '<tr class="sum"><td>합계</td><td>' + won(ins.worker) + '</td><td>' + won(ins.employer) + '</td></tr></tbody></table>';
+  }
+
+  function renderMonthly(){
+    var wage = num('wage'), el = $('res-m'), note = $('notice-m');
+    var dayH = num('dayH'), days = num('days');
+    note.innerHTML = '';
+    if (!(dayH>0 && days>0 && wage>0)){
+      el.innerHTML = '<h2>계산 결과</h2><div class="empty">하루 근무시간, 근무일수, 시급을 입력하면<br>결과가 바로 나와요.</div>';
+      $('baseOut').innerHTML = '하루 근무시간 × 근무일수';
+      return;
+    }
+    var absWeeks = 0; if (state.abs){ for (var i=1;i<=5;i++) if (state.weeks[i]) absWeeks++; }
+    var r = calcMonthly({ dayH:dayH, days:days, miss:num('miss'), extra:num('extra'), big:state.big,
+                          wage:wage, absWeeks:absWeeks, rates:curRates() });
+    $('baseOut').innerHTML = dayH + '시간 × ' + days + '일 = <b>' + (+r.base.toFixed(2)) + '시간</b>';
+    var msgs = [];
+    if (r.sojung < 15) msgs.push('한 주 기본 근로시간이 15시간 미만이라 주휴수당은 제외하고 계산했어요. 또한 주 15시간 미만(초단시간) 근로자는 4대보험 가입 대상이 아닐 수 있어요.');
+    if (state.abs && absWeeks===0) msgs.push('결근·지각이 있었던 주를 선택해 주세요.');
+    note.innerHTML = msgs.map(function(m){ return '<div class="notice">'+m+'</div>'; }).join('');
+
+    var lines = '<ul class="rows">' +
+      '<li><span>한 주 실근로시간 (빠진 시간·더한 시간 반영)</span><span>' + (+(r.sojung + num('extra')).toFixed(2)) + '시간</span></li>' +
+      (num('extra')>0 && state.big ? '<li><span>가산(1.5배) 반영한 한 주 환산시간</span><span>' + (+r.W.toFixed(2)) + '시간</span></li>' : '') +
+      '<li><span>한 달 근로시간 (× 4.345주)</span><span>' + r.workHours + '시간</span></li>' +
+      '<li><span>한 달 주휴수당 시간' + (absWeeks>0 ? ' ('+absWeeks+'주 제외)' : '') + '</span><span>' + r.juhyuHours + '시간</span></li>' +
+      '<li><span>월 급여 시간 합계</span><span><b>' + r.monthHours + '시간</b></span></li></ul>';
+    el.innerHTML = '<h2>계산 결과</h2>' + lines +
+      '<div class="big"><span class="k">근로시간 급여</span><span class="v" style="font-size:18px">' + won(r.workPay) + '</span></div>' +
+      '<div class="big"><span class="k">주휴수당</span><span class="v" style="font-size:18px">' + won(r.juhyuPay) + '</span></div>' +
+      '<div class="big"><span class="k">월 급여 (세전)</span><span class="v">' + won(r.gross) + '</span></div>' +
+      '<h2 style="margin:18px 0 0;font-size:15px;color:#1d2327">4대보험</h2>' + insTable(r.ins) +
+      '<div class="big final"><span class="k">최종 수령액</span><span class="v">' + won(r.net) + '</span></div>' +
+      '<p class="hint" style="margin-top:8px">월 급여에서 근로자 부담 4대보험(' + won(r.ins.worker) + ')을 뺀 금액이에요. 소득세는 포함되지 않았어요.</p>';
+  }
+
+  function renderWeekly(){
+    var wage = num('wage2'), el = $('res-w'), note = $('notice-w');
+    var ws = []; var any = false;
+    for (var j=0;j<5;j++){ var h = num('wh'+j); if (h>0) any = true; ws.push({ h:h, inc:state.wInc[j] }); }
+    note.innerHTML = '';
+    if (!(any && wage>0)){
+      el.innerHTML = '<h2>계산 결과</h2><div class="empty">일한 주의 실근로시간과 시급을 입력하면<br>결과가 바로 나와요.</div>';
+      return;
+    }
+    var r = calcWeekly(ws, wage, curRates());
+    var blocked = r.rows.some(function(x){ return x.blocked; });
+    if (blocked) note.innerHTML = '<div class="notice">주 15시간 미만으로 일한 주는 주휴수당을 줄 의무가 없어 \'포함\'을 선택해도 제외했어요.</div>';
+    var body = r.rows.map(function(x,i){
+      if (!(x.h>0)) return '';
+      return '<tr><td>' + (i+1) + '주차<br><span style="font-size:12px;color:#5f6b73">' + x.h + '시간 · ' + (x.inc?'주휴수당 포함':'주휴수당 미포함') + '</span></td><td>' + won(x.work) + '</td><td>' + won(x.juhyu) + '</td><td>' + won(x.pay) + '</td></tr>';
+    }).join('');
+    el.innerHTML = '<h2>계산 결과</h2>' +
+      '<table><thead><tr><th>주</th><th>근로급여</th><th>주휴수당</th><th>주급</th></tr></thead><tbody>' + body +
+      '<tr class="sum"><td>합계 (세전)</td><td></td><td></td><td>' + won(r.gross) + '</td></tr></tbody></table>' +
+      '<h2 style="margin:18px 0 0;font-size:15px;color:#1d2327">4대보험</h2>' + insTable(r.ins) +
+      '<div class="big final"><span class="k">최종 수령액</span><span class="v">' + won(r.net) + '</span></div>' +
+      '<p class="hint" style="margin-top:8px">합계 급여에서 근로자 부담 4대보험(' + won(r.ins.worker) + ')을 뺀 금액이에요. 소득세는 포함되지 않았어요.</p>';
+  }
+
+  function render(){ renderMonthly(); renderWeekly(); }
+  applyYear();
+})();
+</script>
+</body>
+</html>

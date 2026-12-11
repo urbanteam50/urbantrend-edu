@@ -28,10 +28,12 @@ button.pri{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cur
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>window.PAGE_MODE='noOwner';</script>
+<script>window.PAGE_VARIANT='general';window.PAGE_MODE='noOwner';</script>
 </head>
 <body>
 <style>
+.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:8px}.ttl h1{margin:0}
+.fr{display:grid;gap:2px;padding:6px 12px;border:2px solid var(--bad);border-radius:6px;line-height:1.3}.fr[hidden]{display:none}.fr b{font-size:16px}.fr span{color:var(--bad);font-weight:700;font-size:14px}
 .tag{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;background:var(--acc);color:#151515;font-size:14px;font-weight:700}
 .top{border-bottom:1px solid var(--line)}
 .topg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end}
@@ -48,7 +50,7 @@ button.pri{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cur
 </style>
 <header class="band top"><div class="wrap topg">
   <div>
-    <h1>봉사료 정리</h1>
+    <div class="ttl"><h1>봉사료 정리</h1><div id="frTag" class="fr" hidden><b>어반트랜드 가맹점주용</b><span>외부 유출 절대 금지</span></div></div>
     <p id="modeTag" class="tag"></p>
     <p class="mut" style="margin:0">영수증 사진과 일 마감 화면만 올리면 날짜별·담당자별 봉사료가 정리되고, 기존 봉사료 정리 엑셀 그대로 내려받을 수 있어요.</p>
     <div class="set">
@@ -142,6 +144,9 @@ button.pri{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cur
 .del.arm{border-color:var(--bad);color:var(--bad);font-size:13px}
 .addrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
 .addrow input{width:80px}
+.rr{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.rr input{width:72px;min-height:36px;padding:4px 8px;font-size:15px}
+.sf.cr .rr{color:var(--bad);font-weight:700}.sf.cr .rr input{border-color:var(--bad)}
+th.crh{color:var(--bad)}
 .owner{display:grid;gap:6px;max-width:520px;margin:8px 0 12px;padding:12px 14px;border:2px solid var(--ink);border-radius:8px}
 .owner[hidden]{display:none}
 .move[hidden]{display:none}
@@ -152,7 +157,7 @@ button.pri{background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cur
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>담당자</h2>
   <div id="ownerWrap" class="owner" hidden><label for="ownerName"><b>원장 이름</b> <span class="small mut">핸드SOS에 등록된 원장님 담당자 이름 (여러 명이면 이름에 "원장"을 넣어 등록하거나 한 명만 적기)</span></label><input type="text" id="ownerName" placeholder="예: 홍길동"><span id="ownerMsg" class="small" aria-live="polite"></span></div>
-  <p class="note" id="staffNote">직원 수에 맞게 "+ 담당자 추가"로 1명부터 100명까지 칸을 늘리거나 줄일 수 있어요(숫자 칸에 여러 명을 적으면 한 번에 추가). 원장님은 담당자 1 자리에 넣습니다. 엑셀이나 캡처에서 처음 보는 이름이 나오면 빈 칸에 들어가고, 빈 칸이 없으면 칸이 자동으로 늘어납니다. ×를 누르면 그 담당자 칸이 지워집니다.</p>
+  <p class="note" id="staffNote">직원 수에 맞게 "+ 담당자 추가"로 1명부터 100명까지 칸을 늘리거나 줄일 수 있어요(숫자 칸에 여러 명을 적으면 한 번에 추가). 원장님은 담당자 1 자리에 넣습니다. 엑셀이나 캡처에서 처음 보는 이름이 나오면 빈 칸에 들어가고, 빈 칸이 없으면 칸이 자동으로 늘어납니다. ×를 누르면 그 담당자 칸이 지워집니다. 담당자마다 봉사료율을 다르게 하려면 이름 아래 "봉사료율" 칸에 적으세요. 비워 두면 맨 위 봉사료율을 그대로 따라가고, 따로 적은 담당자는 빨간색으로 표시됩니다. 담당자별 비율이 다르면 매장 봉사료와 디자이너 봉사료 합계가 다르게 나올 수 있어요.</p>
   <div class="staff" id="staff"></div>
   <div class="addrow"><input type="number" id="addN" min="1" max="100" value="1" inputmode="numeric" aria-label="추가할 담당자 수"><button id="addStaff" class="pri">+ 담당자 추가</button><span id="staffCnt" class="small mut"></span><span id="staffMsg" class="small" aria-live="polite"></span></div>
   <div class="move" id="move">
@@ -218,6 +223,9 @@ td.rc{color:var(--mut);font-size:13px;padding:6px 8px}
 .guide div{padding:18px;border-radius:8px;white-space:pre-line;font-size:15px}
 .guide .w{grid-column:1/-1}
 .guide .req{background:light-dark(#fde2e1,#4a1f1d);border:2px solid var(--bad)}
+.promo{margin-top:20px;padding:16px;border-radius:8px;background:var(--blue)}.promo[hidden]{display:none}
+.pl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.pbtn{display:grid;gap:2px;padding:14px 16px;border-radius:8px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;min-height:44px}.pbtn span{font-weight:400;font-size:13px;opacity:.8}
 .priv{margin-top:14px;padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--pl);font-size:15px}
 .dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
 @media(max-width:700px){.guide{grid-template-columns:1fr}}
@@ -236,6 +244,14 @@ td.rc{color:var(--mut);font-size:13px;padding:6px 8px}
     <span id="dlMsg" class="small" aria-live="polite"></span>
   </div>
   <p class="note" style="margin-top:10px">내려받는 엑셀은 기존 봉사료 정리 양식(Sheet1)에 숫자만 채운 것이고, 봉사료율에 맞게 수식이 바뀝니다. 영수증에서 읽은 공급가액·봉사료·부가세·합계는 '영수증 대조' 시트에 따로 담깁니다. 입력한 내용은 이 브라우저에만 저장됩니다.</p>
+  <div id="promo" class="promo" hidden>
+    <b>함께 보면 좋은 곳</b>
+    <div class="pl">
+      <a class="pbtn" href="http://www.urbantrend.kr/friends.html" target="_blank" rel="noopener">어반트랜드 가맹 안내<span>어반트랜드 홈페이지</span></a>
+      <a class="pbtn" href="https://urbanteam50.github.io/urbantrend-edu/" target="_blank" rel="noopener">오공원장 경영·세무·노무·마케팅 교육<span>어쩌다원장 교육 안내</span></a>
+      <a class="pbtn" href="https://claude.ai/artifact/13Ju2QAz55mqZsdAzyF83q" target="_blank" rel="noopener">미용실 운영 필수점검 · 방문 상담 신청<span>하원 이사 방문 상담</span></a>
+    </div>
+  </div>
   <div class="priv"><b>매장 정보 보안</b><br>이 페이지에 올리거나 입력한 매출·담당자·영수증 내용은 지금 쓰는 기기의 브라우저 안에만 저장돼요. 페이지 링크를 다른 매장과 같이 써도 다른 매장은 내 매출을 볼 수 없고, 나도 다른 매장 매출을 볼 수 없어요. 페이지를 만든 사람(본사)에게도 전달되지 않아요. 단, 영수증 사진은 숫자를 읽기 위해 AI에 보내지고 결과만 이 기기에 저장됩니다. 여러 사람이 함께 쓰는 컴퓨터라면 정리가 끝난 뒤 "이 기기에 저장된 내용 모두 지우기"를 눌러 주세요.</div>
 </div></section>
 <script>
@@ -259,11 +275,14 @@ async function fillWorkbook(ExcelJS, buf, st) {
     ws.mergeCells(1, cs, 1, cf);
     ws.getCell(2, cs).value = '매출'; ws.getCell(2, cf).value = '봉사료';
   }
+  const rr = i => { const v = st.rates && st.rates[i]; return v == null || isNaN(v) ? rs : String(+(v / 100).toFixed(4)); };
   const sCols = [], fCols = [];
   for (let i = 0; i < N; i++) { sCols.push(colL(5 + 2 * i)); fCols.push(colL(6 + 2 * i)); }
   sCols.forEach((c, i) => {
     const nm = (st.names[i] || '').trim();
     ws.getCell(c + '1').value = '담당자' + (i + 1) + (nm ? ' ' + nm : '');
+    const v = st.rates && st.rates[i];
+    ws.getCell(fCols[i] + '2').value = v == null || isNaN(v) ? '봉사료' : '봉사료 ' + v + '%';
   });
   if (st.store) ws.getCell('B1').value = '매장 ' + st.store;
   for (let d = 1; d <= 31; d++) {
@@ -278,7 +297,7 @@ async function fillWorkbook(ExcelJS, buf, st) {
     sCols.forEach((c, i) => {
       const v = has ? sf[i] : 0;
       ws.getCell(c + row).value = v ? v : null;
-      ws.getCell(fCols[i] + row).value = { formula: c + row + '*' + rs };
+      ws.getCell(fCols[i] + row).value = { formula: c + row + '*' + rr(i) };
     });
   }
   ws.getCell('D34').value = { formula: 'SUM(' + fCols.map(c => c + '34').join(',') + ')' };
@@ -332,7 +351,10 @@ const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e)
 const put = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 
 const set0 = get(SKEY) || {};
-const cfg = { rate: set0.rate ?? 15, store: set0.store || '', names: (set0.names && set0.names.length ? set0.names : [NO ? '' : '원장', '', '', '', '', '']), handStore: !!set0.handStore, owner: set0.owner || '' };
+const cfg = { rate: set0.rate ?? 15, store: set0.store || '', names: (set0.names && set0.names.length ? set0.names : [NO ? '' : '원장', '', '', '', '', '']), handStore: !!set0.handStore, owner: set0.owner || '', rates: Array.isArray(set0.rates) ? set0.rates : [] };
+const rateOf = i => { const v = parseFloat(cfg.rates[i]); return isNaN(v) || v < 0 || v > 100 ? cfg.rate : v; };
+const custom = i => { const v = parseFloat(cfg.rates[i]); return !(isNaN(v) || v < 0 || v > 100); };
+const syncRates = () => { while (cfg.rates.length < cfg.names.length) cfg.rates.push(''); cfg.rates.length = cfg.names.length; };
 const now = new Date(); const pm = new Date(now.getFullYear(), now.getMonth() - 1, 1);
 let ym = set0.ym || (pm.getFullYear() + '-' + String(pm.getMonth() + 1).padStart(2, '0'));
 let days = {};
@@ -350,7 +372,7 @@ const loadMonth = () => {
   if (saved) { days = saved; return; }
   days = PRESET && PRESET.ym === ym ? JSON.parse(JSON.stringify(PRESET.days)) : {};
 };
-if (PRESET && !set0.ym) { ym = PRESET.ym; cfg.store = PRESET.store; cfg.names = PRESET.names.slice(); cfg.rate = PRESET.rate; }
+if (PRESET && !set0.ym) { ym = PRESET.ym; cfg.store = PRESET.store; cfg.names = PRESET.names.slice(); cfg.rate = PRESET.rate; cfg.rates = []; }
 
 /* 설정 */
 $('ym').value = ym; $('rate').value = cfg.rate; $('store').value = cfg.store;
@@ -361,15 +383,21 @@ const guide = () => { const r = cfg.rate + '%'; $('g1').textContent = (NO ? G1n 
 
 /* 담당자 */
 const buildStaff = () => {
-  $('staff').innerHTML = cfg.names.map((n, i) => `<div class="sf"><label for="sn${i}">담당자 ${i + 1}${i === 0 && !NO ? ' (원장 자리)' : ''}</label><div class="sr"><input type="text" id="sn${i}" data-i="${i}" placeholder="${i === 0 && !NO ? '원장' : '이름'}"><button class="del" data-del="${i}" aria-label="담당자 ${i + 1} 삭제" title="삭제">×</button></div></div>`).join('');
-  $('staff').querySelectorAll('input').forEach(inp => { inp.value = cfg.names[+inp.dataset.i]; });
+  syncRates();
+  $('staff').innerHTML = cfg.names.map((n, i) => `<div class="sf"><label for="sn${i}">담당자 ${i + 1}${i === 0 && !NO ? ' (원장 자리)' : ''}</label><div class="sr"><input type="text" id="sn${i}" data-i="${i}" placeholder="${i === 0 && !NO ? '원장' : '이름'}"><button class="del" data-del="${i}" aria-label="담당자 ${i + 1} 삭제" title="삭제">×</button></div><label class="rr">봉사료율 <input type="number" data-r="${i}" min="0" max="100" step="0.5" inputmode="decimal" aria-label="담당자 ${i + 1} 봉사료율"> %</label></div>`).join('');
+  $('staff').querySelectorAll('input[data-i]').forEach(inp => { inp.value = cfg.names[+inp.dataset.i]; });
+  $('staff').querySelectorAll('input[data-r]').forEach(inp => { const i = +inp.dataset.r; inp.placeholder = cfg.rate; inp.value = custom(i) ? cfg.rates[i] : ''; inp.closest('.sf').classList.toggle('cr', custom(i)); });
   $('staffCnt').textContent = '현재 ' + NS() + '명';
   $('addStaff').disabled = NS() >= MAXS;
 };
-$('staff').addEventListener('input', e => { const i = e.target.dataset.i; if (i == null) return; cfg.names[+i] = e.target.value; saveAll(); heads(); fillMove(); });
+$('staff').addEventListener('input', e => {
+  const r = e.target.dataset.r;
+  if (r != null) { cfg.rates[+r] = e.target.value.trim(); e.target.closest('.sf').classList.toggle('cr', custom(+r)); saveAll(); heads(); refresh(true); return; }
+  const i = e.target.dataset.i; if (i == null) return; cfg.names[+i] = e.target.value; saveAll(); heads(); fillMove();
+});
 const removeStaff = i => {
   const gone = (cfg.names[i] || '').trim(); jp.forEach(x => { if (x.inc && x.name === gone) x.inc = false; });
-  cfg.names.splice(i, 1);
+  cfg.names.splice(i, 1); cfg.rates.splice(i, 1);
   Object.values(days).forEach(day => { if (day.staff) day.staff.splice(i, 1); });
   if (!cfg.names.length) cfg.names.push('');
   saveAll(); buildStaff(); buildTable(); fillMove(); renderJp();
@@ -383,7 +411,7 @@ $('staff').addEventListener('click', e => {
 });
 $('addStaff').addEventListener('click', () => {
   const k = Math.max(1, Math.min(MAXS - NS(), parseInt($('addN').value, 10) || 1));
-  for (let j = 0; j < k; j++) cfg.names.push('');
+  for (let j = 0; j < k; j++) { cfg.names.push(''); cfg.rates.push(''); }
   saveAll(); buildStaff(); buildTable(); fillMove();
   $('staffMsg').textContent = k + '칸을 추가했어요. 이름을 적어 주세요.';
   const last = $('sn' + (NS() - k)); if (last) last.focus();
@@ -391,12 +419,12 @@ $('addStaff').addEventListener('click', () => {
 const label = i => (cfg.names[i] || '').trim() || ('담당자 ' + (i + 1));
 
 /* 표 */
-const heads = () => { document.querySelectorAll('[data-h]').forEach(th => { th.textContent = label(+th.dataset.h); }); };
+const heads = () => { document.querySelectorAll('[data-h]').forEach(th => { th.textContent = label(+th.dataset.h); }); document.querySelectorAll('[data-hr]').forEach(th => { const i = +th.dataset.hr; th.textContent = '봉사료' + (custom(i) ? ' ' + rateOf(i) + '%' : ''); th.classList.toggle('crh', custom(i)); }); };
 const buildTable = () => {
   const n = dim();
   let h = '<thead><tr><th rowspan="2">날짜</th><th colspan="2" class="bl">매장</th><th rowspan="2">영수증<br>봉사료</th><th rowspan="2">확인</th><th rowspan="2" class="pe">디자이너<br>봉사료 합계</th>';
   for (let i = 0; i < NS(); i++) h += `<th colspan="2" data-h="${i}"></th>`;
-  h += '</tr><tr><th class="bl">매출</th><th class="bl">봉사료</th>' + '<th>매출</th><th>봉사료</th>'.repeat(NS()) + '</tr></thead><tbody>';
+  h += '</tr><tr><th class="bl">매출</th><th class="bl">봉사료</th>' + cfg.names.map((_, i) => `<th>매출</th><th data-hr="${i}">봉사료</th>`).join('') + '</tr></thead><tbody>';
   for (let d = 1; d <= 31; d++) {
     const off = d > n;
     h += `<tr data-d="${d}"${off ? ' class="off"' : ''}><td class="d">${d}</td><td class="bl"><input data-k="sales" data-d="${d}" inputmode="numeric"${off ? ' disabled' : ''} aria-label="${d}일 매장 매출"></td><td class="c bl" data-c="fee"></td><td class="rc" data-c="rc"></td><td class="c" data-c="chk"></td><td class="c pe" data-c="des"></td>`;
@@ -431,7 +459,7 @@ const refresh = (fillInputs) => {
     }
     if (d > n) return;
     const fee = day.sales * r; let des = 0;
-    const sf = day.staff || []; for (let i = 0; i < NS(); i++) { const f = (sf[i] || 0) * r; des += f; sS[i] += sf[i] || 0; tr.querySelector(`[data-c="f${i}"]`).textContent = f ? won(f) : ''; }
+    const sf = day.staff || []; for (let i = 0; i < NS(); i++) { const f = (sf[i] || 0) * rateOf(i) / 100; des += f; sS[i] += sf[i] || 0; tr.querySelector(`[data-c="f${i}"]`).textContent = f ? won(f) : ''; }
     tr.querySelector('[data-c="fee"]').textContent = fee ? won(fee) : '';
     tr.querySelector('[data-c="des"]').textContent = des ? won(des) : '';
     const rc = day.rcpt && day.rcpt.service != null ? day.rcpt.service : null;
@@ -444,7 +472,7 @@ const refresh = (fillInputs) => {
     tS += day.sales; tF += fee; tD += des; tO += ow; if (rc != null) tR += rc;
   });
   $('tS').textContent = won(tS); $('tF').textContent = won(tF); $('tD').textContent = won(tD); $('tR').textContent = tR ? won(tR) : '';
-  for (let i = 0; i < NS(); i++) { $('tS' + i).textContent = won(sS[i]); $('tF' + i).textContent = won(sS[i] * r); }
+  for (let i = 0; i < NS(); i++) { $('tS' + i).textContent = won(sS[i]); $('tF' + i).textContent = won(sS[i] * rateOf(i) / 100); }
   $('sStore').textContent = won(tF); $('sDes').textContent = won(tD); $('sSales').textContent = won(tS);
   const m = $('match');
   const ox = tO ? ' (원장 매출 몫 봉사료 ' + won(tO) + '원은 지급 대상이 아니라서 빼고 비교)' : '';
@@ -463,21 +491,21 @@ const fillMove = () => {
   if (cur && +cur <= n) $('mvDay').value = cur; if (to && +to < NS()) $('mvTo').value = to;
 };
 $('mvBtn').addEventListener('click', () => {
-  const d = +$('mvDay').value, to = +$('mvTo').value, fee = num($('mvAmt').value), day = dayOf(d), r = cfg.rate / 100;
+  const d = +$('mvDay').value, to = +$('mvTo').value, fee = num($('mvAmt').value), day = dayOf(d), r0 = rateOf(0) / 100, rt = rateOf(to) / 100;
   const msg = $('mvMsg');
   if (!fee) { msg.textContent = '옮길 봉사료 금액을 입력해 주세요.'; return; }
-  if (!r) { msg.textContent = '봉사료율이 0%라서 옮길 수 없어요.'; return; }
-  const has = (day.staff[0] || 0) * r;
+  if (!r0 || !rt) { msg.textContent = '봉사료율이 0%인 담당자가 있어서 옮길 수 없어요.'; return; }
+  const has = (day.staff[0] || 0) * r0;
   if (fee > has + 0.5) { msg.textContent = d + '일 ' + label(0) + ' 봉사료(' + won(has) + '원)보다 큰 금액이에요.'; return; }
-  // 봉사료 = 매출 × 봉사료율 이라서, 봉사료를 옮기면 그만큼의 매출을 함께 옮김
-  const s = Math.abs(fee - has) <= 0.5 ? (day.staff[0] || 0) : Math.round(fee / r);
-  day.staff[0] = (day.staff[0] || 0) - s; day.staff[to] = (day.staff[to] || 0) + s;
+  // 봉사료 = 매출 × 봉사료율. 봉사료 금액이 그대로 넘어가도록 보내는 쪽·받는 쪽 비율로 각각 매출을 환산
+  const all = Math.abs(fee - has) <= 0.5, give = all ? (day.staff[0] || 0) : Math.round(fee / r0), take = Math.round((all ? has : fee) / rt);
+  day.staff[0] = (day.staff[0] || 0) - give; day.staff[to] = (day.staff[to] || 0) + take;
   saveAll(); refresh(true); $('mvAmt').value = '';
-  msg.textContent = d + '일 봉사료 ' + won(s * r) + '원(매출 ' + won(s) + '원 몫)을 ' + label(0) + ' → ' + label(to) + '로 옮겼어요.';
+  msg.textContent = d + '일 봉사료 ' + won(give * r0) + '원을 ' + label(0) + ' → ' + label(to) + '로 옮겼어요.' + (r0 !== rt ? ' (봉사료율이 달라서 매출로는 ' + won(give) + '원 → ' + won(take) + '원으로 환산)' : '');
 });
 let splitSnap = null;
 $('splitBtn').addEventListener('click', e => {
-  const b = e.currentTarget, msg = $('mvMsg'), r = cfg.rate / 100;
+  const b = e.currentTarget, msg = $('mvMsg'), r = rateOf(0) / 100;
   if (NS() < 2) return;
   const total = Object.entries(days).filter(([d]) => +d <= dim()).reduce((a, [, x]) => a + ((x.staff || [])[0] || 0), 0);
   if (!total) { msg.textContent = '이 달에는 ' + label(0) + ' 봉사료가 없어요.'; return; }
@@ -489,8 +517,9 @@ $('splitBtn').addEventListener('click', e => {
     const day = days[d]; if (!day || !day.staff || !day.staff[0]) continue;
     const s0 = day.staff[0], who = day.staff.map((v, i) => i).filter(i => i > 0 && day.staff[i] > 0);
     if (!who.length) { skip.push(d + '일'); continue; }
-    const base = Math.floor(s0 / who.length); let rem = s0 - base * who.length;
-    who.forEach(i => { day.staff[i] += base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; });
+    if (who.some(i => !rateOf(i))) { skip.push(d + '일(봉사료율 0% 담당자)'); continue; }
+    const share = s0 * r / who.length; // 한 사람이 받을 봉사료
+    who.forEach(i => { day.staff[i] += Math.round(share / (rateOf(i) / 100)); });
     day.staff[0] = 0; moved += s0; done.push(d + '일(' + who.length + '명)');
   }
   saveAll(); refresh(true); $('splitUndo').hidden = false;
@@ -537,7 +566,7 @@ const slotFor = name => {
   if ((!NO && /원장/.test(n)) || (cfg.names[0] || '').trim() === n) return 0;
   let i = cfg.names.findIndex((x, j) => j > 0 && (x || '').trim() === n); if (i > 0) return i;
   i = cfg.names.findIndex((x, j) => j > 0 && !(x || '').trim()); if (i > 0) { cfg.names[i] = n; buildStaff(); heads(); fillMove(); return i; }
-  if (NS() < MAXS) { cfg.names.push(n); buildStaff(); buildTable(); fillMove(); return NS() - 1; }
+  if (NS() < MAXS) { cfg.names.push(n); cfg.rates.push(''); buildStaff(); buildTable(); fillMove(); return NS() - 1; }
   return -1;
 };
 const applyRcpt = (d, r) => {
@@ -612,7 +641,7 @@ $('dlBtn').addEventListener('click', async () => {
   try {
     const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
     const EX = await loadEx();
-    const out = await fillWorkbook(EX, b64(TPL_B64), { rate: cfg.rate, names: cfg.names, store: cfg.store.trim(), dim: dim(), days });
+    const out = await fillWorkbook(EX, b64(TPL_B64), { rate: cfg.rate, rates: cfg.names.map((_, i) => custom(i) ? rateOf(i) : null), names: cfg.names, store: cfg.store.trim(), dim: dim(), days });
     const [y, m] = ym.split('-');
     const fname = `봉사료정리_${y}년${+m}월${cfg.store.trim() ? '_' + cfg.store.trim() : ''}.xlsx`;
     if (!dl) {
@@ -655,8 +684,10 @@ $('imp').addEventListener('change', async e => {
     const hc = []; for (let i = 0; i < MAXS; i++) { const c = colL(5 + 2 * i); const v = String(ws.getCell(c + '1').value || '').trim(); if (!/^담당자/.test(v)) break; hc.push(c); }
     if (!hc.length) hc.push('E');
     cfg.names = hc.map((c, i) => { const t = String(ws.getCell(c + '1').value || '').replace(/^담당자\s*\d+\s*/, '').trim(); return t || (i === 0 && !NO ? '원장' : ''); });
+    const gr = fm ? +(parseFloat(fm[1]) * 100).toFixed(2) : cfg.rate;
+    cfg.rates = hc.map((c, i) => { const m2 = String(ws.getCell(colL(6 + 2 * i) + '3').formula || '').match(/\*\s*([\d.]+)/); const v = m2 ? +(parseFloat(m2[1]) * 100).toFixed(2) : gr; return v === gr ? '' : String(v); });
     // 이름 없는 빈 칸이 뒤에 남으면 최소 1칸만 두고 정리
-    while (cfg.names.length > 1 && !cfg.names[cfg.names.length - 1] && !Array.from({ length: 31 }, (_, d) => cv(ws, hc[cfg.names.length - 1] + (d + 3))).some(Boolean)) { cfg.names.pop(); hc.pop(); }
+    while (cfg.names.length > 1 && !cfg.names[cfg.names.length - 1] && !Array.from({ length: 31 }, (_, d) => cv(ws, hc[cfg.names.length - 1] + (d + 3))).some(Boolean)) { cfg.names.pop(); cfg.rates.pop(); hc.pop(); }
     const b1 = String(ws.getCell('B1').value || '').replace(/^매장\s*/, '').trim(); cfg.store = b1; $('store').value = b1;
     const nd = {};
     for (let d = 1; d <= 31; d++) { const r = d + 2, s = cv(ws, 'B' + r), st = hc.map(c => cv(ws, c + r)); if (s || st.some(Boolean)) nd[d] = { sales: s, staff: st, rcpt: null }; }
@@ -739,7 +770,7 @@ $('f3').addEventListener('change', async e => {
     const ph = (cfg.names[0] || '').trim(), slot0Data = Object.values(days).some(d => d.staff && d.staff[0]);
     if (!NO && !used.has(0) && (!ph || ph === '원장') && !slot0Data && !people.some(n => /원장/.test(n))) free.unshift(0);
     const over = [];
-    rest.forEach(n => { let i = free.shift(); if (i == null) { if (NS() >= MAXS) { over.push(n); return; } cfg.names.push(n); i = NS() - 1; } slot[n] = i; used.add(i); cfg.names[i] = n; });
+    rest.forEach(n => { let i = free.shift(); if (i == null) { if (NS() >= MAXS) { over.push(n); return; } cfg.names.push(n); i = NS() - 1; } slot[n] = i; used.add(i); if ((cfg.names[i] || '').trim() !== n) cfg.rates[i] = ''; cfg.names[i] = n; });
     for (let d = 1; d <= 31; d++) { if (days[d]) days[d].staff = []; }
     mine.forEach(r => { const i = slot[r.name]; if (i == null || !r.v) return; const sf = dayOf(r.d).staff; sf[i] = (sf[i] || 0) + r.v; });
     jp = jpRecs.map(r => ({ d: r.d, name: r.name, item: r.item, v: r.v, inc: false }));
@@ -763,7 +794,7 @@ $('f3').addEventListener('change', async e => {
 if (PRESET) {
   const pb = $('presetBtn'); pb.hidden = false;
   pb.addEventListener('click', () => {
-    ym = PRESET.ym; days = JSON.parse(JSON.stringify(PRESET.days)); jp = []; cfg.store = PRESET.store; cfg.names = PRESET.names.slice(); cfg.rate = PRESET.rate;
+    ym = PRESET.ym; days = JSON.parse(JSON.stringify(PRESET.days)); jp = []; cfg.store = PRESET.store; cfg.names = PRESET.names.slice(); cfg.rate = PRESET.rate; cfg.rates = [];
     $('ym').value = ym; $('rate').value = cfg.rate; $('store').value = cfg.store;
     guide(); buildStaff(); buildTable(); fillMove(); saveAll(); renderJp();
     $('impMsg').textContent = PRESET.label + ' 원본 데이터로 되돌렸어요.';
@@ -777,7 +808,7 @@ $('wipeBtn').addEventListener('click', e => {
   delete b.dataset.arm; b.textContent = '이 기기에 저장된 내용 모두 지우기';
   try { Object.keys(localStorage).filter(k => k.startsWith(KP)).forEach(k => localStorage.removeItem(k)); } catch (err) {}
   days = {}; jp = []; own = {}; undoData = null; splitSnap = null;
-  cfg.names = [NO ? '' : '원장', '', '', '', '', '']; cfg.store = ''; cfg.owner = ''; cfg.handStore = false;
+  cfg.names = [NO ? '' : '원장', '', '', '', '', '']; cfg.rates = []; cfg.store = ''; cfg.owner = ''; cfg.handStore = false;
   $('store').value = ''; $('handStore').checked = false; if (NO) $('ownerName').value = '';
   ['q1'].forEach(id => { $(id).textContent = ''; }); $('hxMsg').textContent = ''; $('impMsg').textContent = '';
   buildStaff(); buildTable(); fillMove(); renderJp();
@@ -815,11 +846,14 @@ $('jpAll').addEventListener('click', () => { jp.forEach((_, k) => setJp(k, true)
 $('jpNone').addEventListener('click', () => { jp.forEach((_, k) => setJp(k, false)); saveAll(); refresh(true); renderJp(); });
 
 /* 버전 표시와 원장 이름 칸 */
+const FR = window.PAGE_VARIANT === 'franchise';
+if (FR) $('frTag').hidden = false;
+if (window.PAGE_VARIANT === 'general') $('promo').hidden = false;
 $('modeTag').textContent = NO ? '원장 매출 제외 버전 — 원장님 매출은 봉사료 계산에 넣지 않아요' : '원장 봉사료 포함 버전 — 원장 봉사료를 다른 담당자에게 옮기거나 나눠요';
 if (NO) {
   $('ownerWrap').hidden = false; $('ownerName').value = cfg.owner;
   $('ownerName').addEventListener('input', e => { cfg.owner = e.target.value; saveAll(); $('ownerMsg').textContent = '핸드SOS 엑셀을 다시 올리면 이 이름의 매출이 빠져요.'; });
-  $('staffNote').textContent = '원장님은 담당자 칸에 넣지 않아요. 원장 이름 칸에 적은 사람(또는 이름에 "원장"이 들어간 담당자)의 매출은 엑셀을 올릴 때 빠집니다. 직원 수에 맞게 "+ 담당자 추가"로 1명부터 100명까지 칸을 늘리거나 줄일 수 있어요. 처음 보는 이름은 빈 칸에 들어가고, 빈 칸이 없으면 칸이 자동으로 늘어납니다.';
+  $('staffNote').textContent = '원장님은 담당자 칸에 넣지 않아요. 원장 이름 칸에 적은 사람(또는 이름에 "원장"이 들어간 담당자)의 매출은 엑셀을 올릴 때 빠집니다. 직원 수에 맞게 "+ 담당자 추가"로 1명부터 100명까지 칸을 늘리거나 줄일 수 있어요. 처음 보는 이름은 빈 칸에 들어가고, 빈 칸이 없으면 칸이 자동으로 늘어납니다. 담당자마다 봉사료율을 다르게 하려면 이름 아래 봉사료율 칸에 적으세요. 비워 두면 맨 위 봉사료율을 따라갑니다.';
 }
 
 loadMonth(); guide(); buildStaff(); buildTable(); fillMove(); renderJp();

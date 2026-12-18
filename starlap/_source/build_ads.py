@@ -131,6 +131,60 @@ C['c']=('C. 원장님 멤버십형',[
  lambda: s_hook(1,5,'FOR SALON OWNERS','원장님,<br>직원 교육까지<br>혼자 하고 계신가요?','현직 디자이너 강사진이<br>우리 매장 직원 기본기를 대신 잡아드립니다.'),
  c2,lambda: s_fee(3,5,'일반 vs 멤버십 살롱'),c4,lambda: s_cta(5,5)])
 
+# D: 인턴 교육 고민 원장님형
+def d_hook():
+    inner=top(True,1,6)+f"""<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px;padding:0 72px">
+<div style="align-self:flex-start;background:{GOLD};color:{INK};font-weight:900;font-size:30px;padding:14px 28px;border-radius:999px">1인 · 소형 매장 원장님께</div>
+{eyebrow('INTERN EDUCATION',True)}
+{h('인턴 교육,<br>원장님 혼자<br>다 하고 계신가요?',84,True)}
+{p('가르칠 시간도, 맡길 곳도 마땅치 않은<br>원장님들을 위한 인턴 교육 해결책',True,34)}
+</div>"""+foot(True,'수인분당선 서현역 5번 출구 · 스타랩아카데미')
+    return inner,INK
+def d_pain():
+    items=['직접 가르치자니<br>매장 볼 시간이 없고','디자이너에게 부탁하자니<br>눈치가 보이고','막상 시키면<br>직원들은 싫어하고','가르쳐도 제대로 하고 있는지<br>확신이 없고','외부 교육은 멀고<br>교육비는 부담되고']
+    rows=''.join(f'<div style="display:flex;gap:28px;align-items:center;padding:26px 0;border-bottom:2px solid #D9D3C7"><span style="width:56px;height:56px;flex:none;border:4px solid {INK};display:flex;align-items:center;justify-content:center"><span style="width:26px;height:14px;border-left:6px solid {BROWN};border-bottom:6px solid {BROWN};transform:rotate(-45deg) translate(2px,-3px)"></span></span><span style="font-size:36px;font-weight:700;line-height:1.4">{t}</span></div>' for t in items)
+    inner=top(False,2,6)+f"""<div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 72px 40px">
+<div style="display:flex;flex-direction:column;gap:20px;margin-bottom:28px">{eyebrow('CHECK',False)}{h('이런 고민,<br>한 번쯤 해보셨죠?',68,False)}</div>
+<div style="border-top:3px solid {INK}">{rows}</div></div>"""+foot(False)
+    return inner,CREAM
+def d_solution():
+    ppl=['yunjung','dahye','yonghwan','eunho','hawon','joeun']
+    faces=''.join(f'<img src="/_blob/{B[k]}" alt="" style="width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 18%;border-radius:50%;display:block;border:3px solid {GOLD}">' for k in ppl)
+    inner=top(True,3,6)+f"""<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px;padding:0 72px 40px">
+{eyebrow('SOLUTION',True)}
+{h('인턴 교육은<br>스타랩에 맡기세요',80,True)}
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">{faces}</div>
+{p('지금도 살롱에서 고객을 받는 원장·실장급 디자이너 6명이<br>커트 · 펌 · 드라이 기본기를 직접 가르칩니다.',True,32)}
+<div style="border-left:6px solid {GOLD};padding:8px 0 8px 28px;font-size:40px;font-weight:900;color:{CREAM};line-height:1.4">원장님은<br>매장 운영에만 집중하세요</div>
+</div>"""+foot(True,'어반트랜드 · 오브앤미 · 리수헤어 현직 디자이너')
+    return inner,INK
+def d_near():
+    blk='<div style="background:#E4DFD5"></div>'
+    inner=top(False,4,6)+f"""<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:0 72px 40px">
+{eyebrow('LOCATION',False)}
+{h('멀리 갈 필요 없이,<br>서현역에서',76,False)}
+{p('수인분당선 서현역 5번 출구에서 로데오거리 따라 직진.<br>월 · 화 · 수 · 목, 과목별로 정해진 요일에 수업합니다.',False,32)}
+<div style="background:#FFFFFF;border:2px solid {INK};padding:28px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px">
+<div style="background:{INK};color:{CREAM};display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:900;text-align:center;line-height:1.3">서현역 AK<span style="font-size:24px;color:{GOLD}">5번 출구</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:110px 60px 110px;gap:8px">{blk}{blk}<div style="background:{GOLD};display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:{INK};line-height:1.3;text-align:center">스타랩<br>지하 1층</div><div style="grid-column:1 / -1;background:#D9D3C7;display:flex;align-items:center;gap:14px;padding:0 16px;font-size:26px;font-weight:900;color:{INK}"><span style="display:flex;align-items:center"><span style="width:48px;height:4px;background:{INK}"></span><span style="width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:13px solid {INK}"></span></span>서현역 로데오거리</div><div style="background:#E4DFD5;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;letter-spacing:0.08em;color:{INK}">ZARA</div>{blk}{blk}</div>
+</div></div>"""+foot(False,'경기 성남시 분당구 서현로210번길 16 B1층')
+    return inner,CREAM
+def d_cost():
+    inner=top(True,5,6)+f"""<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px;padding:0 72px 40px">
+{eyebrow('TUITION',True)}
+{h('교육비 부담은<br>절반으로',80,True)}
+<div style="background:{CREAM};color:{INK};padding:40px 44px;display:flex;flex-direction:column;gap:18px">
+<span style="font-size:30px;font-weight:700;color:{BROWN}">멤버십 살롱 정기교육 (월 4회)</span>
+<div style="display:flex;align-items:baseline;gap:24px;flex-wrap:wrap"><span style="font-size:36px;font-weight:700;color:#6B665D;text-decoration:line-through">월 40만원</span><span style="font-size:88px;font-weight:900;line-height:1">월 20만원</span></div>
+<span style="font-size:30px;font-weight:500;color:#4A463F">1과목 (월 2회) 20만원 → 10만원 · 특강 50% 할인</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="font-size:34px;font-weight:700;color:{CREAM}"><span style="color:{GOLD}">한 번 가입</span>으로 매장 직원 전원 같은 혜택</div>
+<div style="font-size:34px;font-weight:700;color:{CREAM}"><span style="color:{GOLD}">첫 달</span>은 멤버십 금액으로 먼저 보내보기</div>
+</div></div>"""+foot(True,'교육비는 1인 기준입니다')
+    return inner,INK
+C['d']=('D. 인턴 교육 고민 원장님형',[d_hook,d_pain,d_solution,d_near,d_cost,lambda: s_cta(6,6)])
+
 boards={};order=[];notes={}
 y=300
 for key,(name,slides) in C.items():

@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>예비원장 창업 교육</title>
-<meta name="claude:search" content="미용실 창업을 준비하는 예비원장을 위한 2시간 창업 교육 안내·신청 페이지입니다. 재료·장비·인테리어, 상권·입지·계약, 사업자·행정·돈 관리, 오픈 D-30 준비까지의 커리큘럼과 하원원장의 유튜브 영상, 원장님 후기, 강사 소개와 교육 일정을 보여 주며, 참가비 1,000원은 전액 기부됩니다. 어두운 바탕에 장밋빛 포인트를 쓴 이벤트 랜딩 페이지입니다.">
+<meta property="og:title" content="예비원장 창업 교육 · 첫 교육 100원">
+<meta property="og:description" content="미용실 첫 오픈 전에 꼭 준비할 것 · 2027년 2월 2일 서현역 · 선착순 10명">
+<meta property="og:image" content="https://urbanteam50.github.io/urbantrend-edu/img/startup-thumb.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="미용실 창업을 준비하는 예비원장을 위한 2시간 창업 교육 안내·신청 페이지입니다. 재료·장비·인테리어, 상권·입지·계약, 사업자·행정·돈 관리, 오픈 D-30 준비까지의 커리큘럼과 하원원장의 유튜브 영상, 원장님 후기, 강사 소개와 교육 일정을 보여 주며, 첫 교육 참가비 100원은 전액 기부됩니다. 어두운 바탕에 장밋빛 포인트를 쓴 이벤트 랜딩 페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +23,8 @@ h2{font-size:clamp(28px,4.4vw,42px);line-height:1.2;font-weight:700;margin:0 0 1
 section{padding:84px 0;border-top:1px solid var(--line)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--rose);color:#1a0f1f;font-weight:700;text-decoration:none;font-size:17px}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn{animation:gl 2.2s infinite}
+@keyframes gl{0%{box-shadow:0 0 0 0 rgba(255,143,163,.6)}70%,100%{box-shadow:0 0 0 16px rgba(255,143,163,0)}}
 .tag{display:inline-block;padding:4px 12px;border-radius:999px;border:1px solid var(--rose);color:var(--rose);font-size:14px;font-weight:500}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -25,7 +32,16 @@ section{padding:84px 0;border-top:1px solid var(--line)}
 <body>
 
 <style>
-.hero{padding:56px 0 72px}
+.hero{padding:56px 0 72px;background:radial-gradient(60% 70% at 85% 0%,rgba(255,143,163,.30),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(143,122,168,.24),transparent 70%)}
+.hot{display:inline-flex;gap:10px;align-items:center;padding:8px 18px;border-radius:999px;background:var(--rose);color:#1a0f1f;font-weight:900;font-size:15px}
+.hot i{width:9px;height:9px;border-radius:50%;background:#c2185b;animation:pu 1.4s infinite}
+@keyframes pu{50%{opacity:.25;transform:scale(1.7)}}
+.price{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin:0 0 26px}
+.price s{color:var(--mute);font-size:20px}
+.price strong{font-size:clamp(56px,9vw,88px);line-height:1;font-weight:900;color:var(--rose);letter-spacing:-.02em}
+.price span{font-weight:500}
+.facts div:first-child{background:var(--rose);color:#1a0f1f}
+.facts div:first-child small{color:#4a2a33}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
 .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.12;font-weight:900;margin:18px 0 20px}
 .hero h1 span{display:block;font-weight:300}
@@ -47,13 +63,14 @@ section{padding:84px 0;border-top:1px solid var(--line)}
 <header class="hero">
  <div class="wrap hgrid">
   <div>
-   <span class="tag">참가비 1,000원 전액 기부 · 선착순 10명</span>
+   <span class="hot"><i></i>첫 교육 특가 · 선착순 10명 · <span id="dd">곧 시작</span></span>
    <h1><span>미용실 첫 오픈 전에</span>꼭 준비할 것</h1>
    <p>재료부터 서류, 자금, 오픈 준비까지 2시간 동안 한 번에 훑고, 교육이 끝나면 내 매장의 오픈 로드맵 한 장을 들고 돌아갑니다.</p>
+   <div class="price"><s>정가 300,000원</s><strong>100원</strong><span>첫 교육 참가비 · 전액 기부</span></div>
    <div class="facts">
-    <div><b>1월 26일</b><small>2027년 화요일</small></div>
+    <div><b>2월 2일</b><small>2027년 화요일</small></div>
     <div><b>오후 1시</b><small>2시간 · 이론 + 실습</small></div>
-    <div><b>1,000원</b><small>정가 30만원 · 전액 기부</small></div>
+    <div><b>선착순 10명</b><small>마감 시 신청 종료</small></div>
    </div>
    <a class="btn" href="https://naver.me/xG01igil">교육 신청하기</a>
   </div>
@@ -201,9 +218,9 @@ section{padding:84px 0;border-top:1px solid var(--line)}
  <div class="wrap">
   <h2>교육 안내</h2>
   <table class="info">
-   <tr><th>일시</th><td>2027년 1월 26일 (화) · 오후 1시 ~ 3시 (2시간)</td></tr>
+   <tr><th>일시</th><td>2027년 2월 2일 (화) · 오후 1시 ~ 3시 (2시간)</td></tr>
    <tr><th>장소</th><td>분당 서현역 스타랩아카데미</td></tr>
-   <tr><th>비용</th><td>1,000원 (정가 30만원) · 참가비 1,000원은 전액 기부합니다</td></tr>
+   <tr><th>비용</th><td>100원 (정가 30만원) · 첫 교육 참가비 100원은 전액 기부합니다</td></tr>
    <tr><th>정원</th><td>10명 (선착순 마감)</td></tr>
    <tr><th>대상</th><td>미용실 창업을 준비하는 예비원장</td></tr>
    <tr><th>준비물</th><td>필기도구</td></tr>
@@ -230,6 +247,7 @@ footer a{color:var(--ink)}
 
 <script>
 {
+const ddv=Math.ceil((new Date('2027-02-02T13:00:00+09:00')-Date.now())/864e5),dde=document.getElementById('dd');if(dde)dde.textContent=ddv>0?'D-'+ddv:'오늘 진행';
 const road=[["D-90~60","상권 분석 · 후보지 · 자금 계산"],["D-60~45","임대차·인수 계약 · 세무사 선정"],["D-45~30","최소 공사 · 위생교육 · 면허 확인"],["D-30~14","영업신고 · 사업자등록 · 결제·예약"],["D-14~0","직원 계약 · 가격표 · 플레이스"],["오픈일","첫 손님"]];
 document.getElementById('road').innerHTML=road.map(([d,t],i)=>`<div class="row"><em>${d}</em><div class="bar" style="width:${Math.min(100,52+i*9.6)}%">${t}</div></div>`).join('');
 const tl=[

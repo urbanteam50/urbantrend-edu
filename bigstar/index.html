@@ -82,7 +82,8 @@ body.edit [data-slot]{outline:3px dashed #f2be3c;outline-offset:-3px;cursor:poin
 </main>
 
 <main id="courses" class="view" hidden>
-<style>.warn{background:var(--soft);border:1px solid #b9cfee;color:var(--ink);padding:16px 20px;border-radius:8px;margin-top:20px;max-width:60em}
+<style>.zone{--z:#2558a5;--zb:#eaf1fc;margin-top:28px;padding:22px 22px 26px;border-radius:14px;background:var(--zb);border-top:6px solid var(--z);scroll-margin-top:130px}.zone .hd{align-items:center}.zone h3{font:400 clamp(23px,2.6vw,29px)/1.2 "Black Han Sans","IBM Plex Sans KR",sans-serif;color:var(--z)}.zone .hd span{background:var(--z);color:#fff;font-size:14px;font-weight:700;padding:2px 11px;border-radius:12px}.zone .sub{color:#3f4c61}.zone .cards{margin-top:16px}.zone .th{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--z)}.zone .card small{color:#4a5668}@media(max-width:560px){.zone{margin-inline:-8px;padding:18px 14px 22px}}
+#cc .chip[data-z]{border:2px solid var(--z);color:var(--z);font-weight:700}#cc .chip[data-z][aria-pressed=true]{background:var(--z);border-color:var(--z);color:#fff}@media(min-width:861px){#cc{flex-wrap:wrap}}.warn{background:var(--soft);border:1px solid #b9cfee;color:var(--ink);padding:16px 20px;border-radius:8px;margin-top:20px;max-width:60em}
 .o1{margin-top:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}.o1 li{border-top:1px solid var(--line);padding:14px 0}.o1 a{font-weight:700}.o1 p{font-size:15px;color:var(--sub)}</style>
 <section class="band"><h2>무료 강좌</h2><p class="sub">채널에 공개된 재생목록 51개를 시험과 과정별로 나눴습니다. 강좌를 누르면 순서대로 볼 수 있습니다.</p><p class="warn"><b>예전 강의는 2027년 7월 31일까지 볼 수 있습니다.</b> 채널 공지에 따르면 강의가 전면 개편되어 이전 강의는 그날까지만 제공됩니다. 오래 공부할 계획이라면 ‘2027 새 강의’를 고르세요.</p><div class="scroll" id="cc" style="margin-top:20px" role="group" aria-label="강좌 분류"></div><div id="courseList"></div></section>
 <section class="band soft"><h2>온리원에서도 무료로 들을 수 있습니다</h2><p class="sub">비상교육 온리원에 열린 강좌입니다. 강좌는 무료 신청이고 수강 기간은 100일이며, 교재는 따로 구입합니다. 회원 가입이 필요합니다.</p><ul class="o1" id="o1"></ul></section></main>
@@ -364,7 +365,10 @@ document.addEventListener('click', e => { if (!document.body.classList.contains(
   } else if (!INSIDE) for (const k of keys) if (/^(hero|teacher|lv-|b-|c[ab]-)/.test(k)) { const im = new Image(); im.onload = () => { photos[k] = im.getAttribute('src'); paint() }; im.src = `photos/${k}.jpg` }
 })();
 
-filterable('cc', COURSES.map(g => g.name), i => $('courseList').innerHTML = pick(COURSES, i).map(([g, k]) => `<section class="sg"><div class="hd"><h3>${g.name}</h3><span>${g.rows.length}개 강좌</span></div><p class="sub" style="margin-top:0">${esc(g.note)}</p><div class="cards">${COL.filter(c => c.gi === k).map(ccard).join('')}</div></section>`).join(''));
+// 구간별 색: [진한 색, 바탕색]
+const ZONE = [['#2558a5', '#eaf1fc'], ['#4b3fa8', '#efedfb'], ['#0b7468', '#e5f5f2'], ['#b02a4c', '#fceaef'], ['#a84a08', '#fdf0e4'], ['#0a6a94', '#e4f3fa'], ['#3f7020', '#edf6e6'], ['#7a5512', '#f8f1e0'], ['#8a2f86', '#f8eaf7']];
+const zc = k => `--z:${ZONE[k % ZONE.length][0]};--zb:${ZONE[k % ZONE.length][1]}`;
+filterable('cc', COURSES.map(g => g.name), i => { $('cc').querySelectorAll('.chip').forEach(b => { const k = +b.dataset.i; if (k >= 0) { b.dataset.z = k; b.style.cssText = zc(k) } }); $('courseList').innerHTML = pick(COURSES, i).map(([g, k]) => `<section class="zone" style="${zc(k)}"><div class="hd"><h3>${g.name}</h3><span>${g.rows.length}개 강좌</span></div><p class="sub" style="margin-top:0">${esc(g.note)}</p><div class="cards">${COL.filter(c => c.gi === k).map(ccard).join('')}</div></section>`).join('') });
 group('lc', 'liveList', LV, 8); group('sc', 'shortList', SH, 7); group('tc', 'tvList', TVC, 8);
 drawShelves(); drawCh(); route();
 document.fonts?.ready.then(line);

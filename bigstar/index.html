@@ -24,7 +24,7 @@ h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px;line-height:1.35;margin:0}p{
 .tall .th{aspect-ratio:9/15}.th svg.m{position:absolute;right:-2%;bottom:0;width:52%;height:auto;fill:#ffffff3d}.tall .th svg.m{width:92%;right:-10%}
 .th b{position:absolute;left:7%;top:9%;right:9%;font:400 clamp(17px,1.9vw,23px)/1.25 "Black Han Sans","IBM Plex Sans KR",sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .tall .th b{-webkit-line-clamp:6}.th em{position:absolute;left:7%;bottom:9%;font-style:normal;font-weight:700;font-size:14px;color:#14241e;background:var(--star);padding:1px 9px;border-radius:4px}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th.pic b,.th.pic svg.m{display:none}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th.pic b,.th.pic svg.m,.th.pic em,.card .th.pic i{display:none}.card [data-slot=v-zZdkOveMVVA] img,.card [data-slot=v-QiJcvmPrbTE] img{object-fit:contain;background:#0b3329}.tall .th img{background:#0b3329}
 .th i{position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;background:#0b3329d9;display:grid;place-items:center}.th i svg{width:16px;height:16px;fill:#fff;margin-left:3px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:24px 18px}.cards.tall{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
 .shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;margin-top:18px;scrollbar-width:thin}.shelf>*{flex:0 0 min(72vw,270px);scroll-snap-align:start}.shelf.tall>*{flex-basis:168px}
@@ -184,14 +184,17 @@ const short = t => t.replace(/^\s*(\[[^\]]*\]|〈[^〉]*〉)\s*/, '').replace(/^
 const COL = [];
 COURSES.forEach((g, gi) => g.rows.forEach(([list, name, n]) => { const lv = LEVELS.find(l => l.list === list); COL.push({ id: 'c-' + COL.length, kind: 'course', gi, g: g.name, list, name: name.replace(/\s*｜\s*/, ' ').replace(/｜/g, '·'), n, lv, items: PLAYLIST_ITEMS[list], art: C_ART[gi], old: gi > 0 && !/202[78]/.test(name) }) }));
 const byList = Object.fromEntries(COL.map(c => [c.list, c]));
-const add = (data, kind, art, tall) => data.map((g, i) => { const c = { id: `${kind}-${i}`, kind, name: g.name, note: g.note || g.by || '', items: g.items, art: art[i % art.length], tall }; COL.push(c); return c });
+const add = (data, kind, art, tall) => data.map((g, i) => { const c = { id: `${kind}-${i}`, kind, name: g.name, note: g.note || g.by || '', items: g.items, art: art[i % art.length], tall: tall && !/별별이야기|뮤직비디오/.test(g.name) }; COL.push(c); return c });
 const LV = add(LIVE, 'live', L_ART), SH = add(SHORTS, 'shorts', S_ART, true), TVC = add(TV, 'tv', T_ART);
 const col = id => COL.find(c => c.id === id);
 
 // 처음부터 들어 있는 사진 (사진 넣기로 바꾸면 바꾼 사진이 먼저 나온다)
 const BASE = { hero: 'img/hero.jpg', teacher: 'img/teacher.jpg', 'b-0-0': 'img/book-adv1.jpg', 'b-0-1': 'img/book-adv2.jpg', 'b-0-2': 'img/book-500.jpg', 'b-0-3': 'img/book-era-adv.jpg', 'b-0-4': 'img/book-7-adv.jpg', 'b-0-5': 'img/book-bas.jpg', 'b-0-6': 'img/book-500-bas.jpg', 'b-0-7': 'img/book-era-bas.jpg', 'b-0-8': 'img/book-7-bas.jpg', 'b-0-9': 'img/book-kid.jpg', 'b-0-10': 'img/book-era-kid.jpg', 'b-0-11': 'img/book-suneung.jpg', 'cb-0': 'img/ch-banner.jpg', 'ca-0': 'img/ch-tv.jpg', 'ca-2': 'img/face-suit.jpg', 'ca-3': 'img/ch-insta.jpg' };
+// 캡처에서 잘라 넣은 영상 썸네일
+'1seCoKtlYZs QgvGG3JGTHc KcPuXtK2KNk qRurI1sIiDA L-bzd2ABbOI 0OCXSPQs34U 0_W6PI7cjTI WChBpPVMrFk z-VJP0Uep9Y xpY7bRwQTJU 5fCSrFeGNJI GX_OGXIzmVQ m1_oFZpFGDg R0OCc9_4LEU MoOKbBBzVig zAcGIAyvLAk zK8AAgEkQAo AMoMKiR0koM FPdTI07te2o n6IyxdtmwNg Iv7aSq6q614 uUUkLLP6qfA oZQMu-DVyU4 n5RKn6dKIQg mep4OUPa2rw KsDi_U3tF_M TlHA8nr1r7s YVwQryfwenw omuAApd05l4 Ej7AbeFgwwE zZdkOveMVVA WbUclUK820M zdW8iwKFp_g GDn2gcLMHS0 vnVsKlYYRdk QiJcvmPrbTE ZXFiEbuQ4uU H6YbmKy7nFI U9YXg5hv6R8 4fqhv2OysDY SVZN7MGUXPU 7B3GMBoSgo8 cBWTiN1h4Jc B6HUcU1vBO8 OyhNTaUsrKk yzdC609I19k jO8NGV406Ik aY1tosZRckM Ye0iB89pj0Y MiODRKh8FXU Q56lP7WRiis sUxPbBWZtr4'.split(' ').forEach(id => BASE['v-' + id] = `img/v/${id}.jpg`);
+Object.entries({ PLBjF4PQsNczM: '1seCoKtlYZs', PLQxIah07uCHY: '0_W6PI7cjTI', 'PLS-2XbpAMRyw': 'm1_oFZpFGDg', 'PLVRayXWteG-U': 'mep4OUPa2rw' }).forEach(([l, id]) => { const c = byList[l]; if (!c) return; BASE[c.id] = `img/v/${id}.jpg`; if (c.lv) BASE['lv-' + c.lv.key] = `img/v/${id}.jpg` });
 const photos = { ...BASE };
-const slotImg = k => photos[k] ? `<img src="${esc(photos[k])}" alt="">` : '';
+const slotImg = k => photos[k] ? `<img src="${esc(photos[k])}" alt="" loading="lazy">` : '';
 const thumb = (key, [m, c], title, tag, play = true) => `<span class="th${photos[key] ? ' pic' : ''}" style="--c:${c}" data-slot="${key}"><svg class="m" viewBox="0 0 200 164" aria-hidden="true">${ART[m]}</svg><b>${esc(title)}</b>${slotImg(key)}${tag ? `<em>${esc(tag)}</em>` : ''}${play ? PLAY : ''}</span>`;
 const itemArt = (c, x) => c.kind === 'course' ? (e => e ? ERA[e] : c.art)(eraOf(x.t)) : c.art;
 const itemTag = (c, i) => c.kind === 'course' && c.n > 1 ? `${i + 1}강` : '';
@@ -213,8 +216,8 @@ const ro = new ResizeObserver(line); ro.observe($('sky'));
 let wantEra = 0; $('sky').onclick = e => { const a = e.target.closest('[data-era]'); if (a) wantEra = +a.dataset.era };
 function drawShelves() {
   $('s1').innerHTML = COL.filter(c => c.gi === 4 || c.gi === 0 && c.items && !c.lv).map(ccard).join('');
-  $('s2').innerHTML = SH.flatMap(c => [0, 1].map(i => vcard(c, i))).join('');
-  $('s3').innerHTML = TVC.map(c => vcard(c, 0)).join('');
+  $('s2').innerHTML = SH.filter(c => c.tall).flatMap(c => c.items.map((x, i) => [c, i, photos['v-' + x.id] ? 0 : i + 1])).filter(([, , o]) => o < 3).sort((a, b) => a[2] - b[2]).slice(0, 16).map(([c, i]) => vcard(c, i)).join('');
+  $('s3').innerHTML = TVC.flatMap(c => c.items.map((x, i) => [c, i, photos['v-' + x.id] ? 0 : i + 1])).filter(([, , o]) => o < 2).sort((a, b) => a[2] - b[2]).map(([c, i]) => vcard(c, i)).join('');
   $('s4').innerHTML = ['1-0', '1-3', '0-0', '0-1', '0-5', '2-0', '2-1', '1-1', '0-2', '0-4'].map(bcard).join('');
 }
 

@@ -108,6 +108,10 @@ figure{margin:0}
 .info dt,.info dd{padding:13px 0;border-bottom:1px solid #42474d}.info dt{font-weight:700;color:var(--kakao)}
 .box{background:#fff;color:var(--ink);border-radius:16px;padding:24px}
 .box h3{font-size:21px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.top button{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:15px;font-weight:700}
+.top button:hover{background:var(--silver)}
+[hidden]{display:none!important}
 .box li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .box li span{flex:1;line-height:1.4}
 .box li button{width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:21px;line-height:1}
@@ -128,7 +132,7 @@ figure{margin:0}
 <p class="lead">담은 제품이 주문 내용으로 정리됩니다. 복사한 뒤 카카오톡 채팅창에 붙여넣어 보내주세요.</p>
 <dl class="info"><dt>가격</dt><dd>제품마다 표시된 금액입니다. 가격 문의 제품은 카카오톡으로 안내해 드립니다.</dd><dt>배송</dt><dd>10만원 이상 주문 시 무료배송<br>10만원 미만은 배송비 별도</dd><dt>입금 방법</dt><dd>계좌이체. 계좌번호는 주문하실 때 안내해 드립니다.</dd><dt>계산서</dt><dd>사업자등록증과 이메일 주소를 보내주시면 계산서를 발행해 드립니다.</dd></dl>
 <p class="url">https://open.kakao.com/o/sSC2mKme</p></div>
-<div class="box"><h3>담은 제품</h3><p class="none" id="none">아직 담은 제품이 없습니다. 제품 아래에서 수량을 골라 주세요.</p><ul id="cart"></ul><p class="sum" id="sum"></p>
+<div class="box"><div class="top"><h3>담은 제품</h3><button type="button" id="clear" hidden>전체 비우기</button></div><p class="none" id="none">아직 담은 제품이 없습니다. 제품 아래에서 수량을 골라 주세요.</p><ul id="cart"></ul><p class="sum" id="sum"></p>
 <pre id="tpl"></pre>
 <a class="kakao" id="go" href="https://open.kakao.com/o/sSC2mKme" target="_blank" rel="noopener">복사하고 카카오톡 열기</a>
 <button class="copy" id="copy" type="button">주문 내용만 복사하기</button><p class="msg" id="msg" role="status"></p></div>
@@ -201,11 +205,11 @@ let c={};try{const s=JSON.parse(localStorage.getItem(K)||'{}');for(const k of ke
 const list=()=>keys.filter(k=>c[k]);
 const total=()=>list().reduce((a,k)=>a+(P[k]||0)*c[k],0),ask=()=>list().some(k=>!P[k]);
 const text=()=>'[일리아 제품 주문]\n'+(list().map(k=>`${k}: ${c[k]}개`+(P[k]?` (${won(P[k]*c[k])})`:' (가격 문의)')).join('\n')||'제품명과 수량:')+(total()?`\n제품 합계: ${won(total())}`+(ask()?' (가격 문의 제품 제외)':''):'')+'\n받는 분:\n연락처:\n배송지:';
-let inOrder=false;
+let inOrder=false,old=null;
 function draw(){
   for(const b of qs){const q=c[b.dataset.k]||0,i=b.querySelector('input');if(i!==document.activeElement||+i.value!==q)i.value=q;b.classList.toggle('on',q>0)}
   $('cart').innerHTML=list().map(k=>`<li><span>${k}</span><button type="button" data-d="-1" data-c="${k}" aria-label="${k} 빼기">−</button><b>${c[k]}</b><button type="button" data-d="1" data-c="${k}" aria-label="${k} 더하기">+</button></li>`).join('');
-  $('none').hidden=list().length>0;$('tpl').textContent=text();const T=total();$('sum').hidden=!T;$('sum').innerHTML=T?`제품 합계 ${won(T)}<small>${ask()?'가격 문의 제품은 빠진 금액입니다. ':''}${T>=100000?'무료배송 대상입니다.':won(100000-T)+' 더 담으면 무료배송입니다.'}</small>`:'';
+  const has=list().length>0;if(has)old=null;$('none').hidden=has;$('clear').hidden=!has&&!old;$('clear').textContent=has?'전체 비우기':'되돌리기';$('tpl').textContent=text();const T=total();$('sum').hidden=!T;$('sum').innerHTML=T?`제품 합계 ${won(T)}<small>${ask()?'가격 문의 제품은 빠진 금액입니다. ':''}${T>=100000?'무료배송 대상입니다.':won(100000-T)+' 더 담으면 무료배송입니다.'}</small>`:'';
   const n=list().reduce((a,k)=>a+c[k],0);$('barl').textContent=`${n}개 주문하기${total()?' ('+won(total())+(ask()?' + 문의':'')+')':''}`;$('bar').classList.toggle('off',!n||inOrder);
   try{localStorage.setItem(K,JSON.stringify(c))}catch{}
 }
@@ -215,6 +219,7 @@ $('lines').addEventListener('focusin',e=>{if(e.target.matches('.q input'))e.targ
 $('lines').addEventListener('input',e=>{if(!e.target.matches('.q input'))return;const k=e.target.closest('.q').dataset.k,v=Math.max(0,Math.min(999,parseInt(e.target.value,10)||0));if(e.target.value===''){delete c[k];const i=e.target;draw();i.value='';return}c[k]=v;if(!v)delete c[k];draw()});
 $('lines').addEventListener('focusout',e=>{if(e.target.matches('.q input'))e.target.value=c[e.target.closest('.q').dataset.k]||0});
 $('cart').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {c:k,d}=b.dataset;change(k,+d);[...document.querySelectorAll('#cart button')].find(x=>x.dataset.c===k&&x.dataset.d===d)?.focus()});
+$('clear').addEventListener('click',()=>{if(list().length){old=c;c={};$('msg').textContent='담은 제품을 모두 비웠습니다.'}else if(old){c=old;old=null;$('msg').textContent='비운 제품을 다시 담았습니다.'}draw()});
 async function copy(){
   try{await navigator.clipboard.writeText(text());$('msg').textContent='주문 내용을 복사했습니다. 카카오톡 채팅창에 붙여넣어 주세요.'}
   catch{const r=document.createRange();r.selectNodeContents($('tpl'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('msg').textContent='자동 복사가 되지 않았습니다. 선택된 주문 내용을 길게 눌러 복사해 주세요.'}

@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <img class="logo" src="img/logo.png" alt="1REA">
 <div class="say"><h1>미용실을 위한<br>일리아 프로페셔널</h1>
 <p>펌제부터 클리닉, 탈색제, 샴푸, 스타일링까지 필요한 제품을 담아 카카오톡으로 주문하세요.</p>
-<a class="kakao" href="#perm">제품 보고 담기</a></div>
+<a class="kakao" href="#perm">제품 보고 수량 고르기</a></div>
 <div class="pics"><img src="img/ph.webp" alt="헤어 엠에스지와 밸런스 피에이치 솔루션"><img src="img/style.webp" alt="일리아 스타일링 제품 5종"><img src="img/shampoo.webp" alt="일리아 샴푸 3종"></div>
 </div></header>
 <nav class="nav" aria-label="제품 분류"><div class="in"><a href="#real">전후 사진</a><a href="#perm">펌제</a><a href="#clinic">클리닉</a><a href="#bleach">탈색제</a><a href="#shampoo">샴푸</a><a href="#treat">트리트먼트</a><a href="#styling">스타일링</a><a href="#oxi">산화제</a><a href="#color">새치 염색제</a><a href="#order">주문</a></div></nav>
@@ -87,10 +87,15 @@ figure{margin:0}
 .it dl{margin-top:12px;padding:12px 16px;background:var(--silver);border-radius:8px;font-size:16px}
 .it dt{font-weight:800}.it dd{white-space:pre-line}
 .add{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.add button{min-height:46px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:9px;background:#fff;font-size:16px;font-weight:700}
-.add button:hover{background:var(--silver)}
-.add button.on{background:var(--ink);color:#fff}
-.add a{align-self:center;color:var(--ink);font-weight:700;padding:10px 4px}
+.add{gap:10px}
+.q{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 14px;border:1.5px solid var(--line);border-radius:11px;background:#fff}
+.q label{margin-right:6px;font-size:16px;font-weight:700;white-space:nowrap}
+.q button{width:44px;height:44px;border:0;border-radius:8px;background:var(--silver);font-size:22px;line-height:1;font-weight:600}
+.q button:hover{background:#cbd1d5}
+.q input{width:52px;height:44px;border:0;background:none;color:inherit;font:inherit;font-size:18px;font-weight:800;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.q input::-webkit-inner-spin-button,.q input::-webkit-outer-spin-button{appearance:none;margin:0}
+.q.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.q.on button{background:var(--ink);color:#fff}
 @media(min-width:800px){.grp>img{max-height:560px}.grp{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;padding-block:40px}}
 </style>
 <div id="lines"></div>
@@ -123,7 +128,7 @@ figure{margin:0}
 <p class="lead">담은 제품이 주문 내용으로 정리됩니다. 복사한 뒤 카카오톡 채팅창에 붙여넣어 보내주세요.</p>
 <dl class="info"><dt>가격</dt><dd>제품마다 표시된 금액입니다. 가격 문의 제품은 카카오톡으로 안내해 드립니다.</dd><dt>배송</dt><dd>10만원 이상 주문 시 무료배송<br>10만원 미만은 배송비 별도</dd><dt>입금 방법</dt><dd>계좌이체. 계좌번호는 주문하실 때 안내해 드립니다.</dd><dt>계산서</dt><dd>사업자등록증과 이메일 주소를 보내주시면 계산서를 발행해 드립니다.</dd></dl>
 <p class="url">https://open.kakao.com/o/sSC2mKme</p></div>
-<div class="box"><h3>담은 제품</h3><p class="none" id="none">아직 담은 제품이 없습니다. 제품 아래 담기 버튼을 눌러 주세요.</p><ul id="cart"></ul><p class="sum" id="sum"></p>
+<div class="box"><h3>담은 제품</h3><p class="none" id="none">아직 담은 제품이 없습니다. 제품 아래에서 수량을 골라 주세요.</p><ul id="cart"></ul><p class="sum" id="sum"></p>
 <pre id="tpl"></pre>
 <a class="kakao" id="go" href="https://open.kakao.com/o/sSC2mKme" target="_blank" rel="noopener">복사하고 카카오톡 열기</a>
 <button class="copy" id="copy" type="button">주문 내용만 복사하기</button><p class="msg" id="msg" role="status"></p></div>
@@ -189,22 +194,26 @@ const won=n=>n.toLocaleString('ko-KR')+'원';
 const priceLine=(n,v,o)=>{const m=new Map();for(const x of o||['']){const q=P[n+' '+(x||v)]||0;m.set(q,[...(m.get(q)||[]),x])}return [...m].map(([q,xs])=>`<span>${m.size>1?`<small>${xs.join(', ')}</small> `:''}${q?won(q):'<i>가격 문의</i>'}</span>`).join('')};
 const $=i=>document.getElementById(i),K='irea-cart';
 $('pairs').innerHTML=[1,2,3,4,5,6].map(n=>`<figure class="pair"><img src="img/r${n}a.jpg" alt="클리닉 전 모발" loading="lazy"><img src="img/r${n}b.jpg" alt="클리닉 후 모발" loading="lazy"><figcaption><span>시술 전</span><span>시술 후</span></figcaption></figure>`).join('');
-$('lines').innerHTML=L.map(l=>`<section class="line" id="${l.id}"><div class="in"><header><b lang="en">${l.en}</b><h2>${l.t}</h2><p class="lead">${l.s}</p></header>${l.g.map(([im,alt,ps,ph])=>`<div class="grp"><img${ph?' class="ph"':''} src="img/${im}.webp" alt="${alt}" loading="lazy"><div class="items">${ps.map(([n,v,d,u,o,h])=>`<article class="it"><h3>${n} <small>${v}</small></h3><div class="pr">${priceLine(n,v,o)}</div><p>${d}</p>${u?`<dl><dt>사용방법</dt><dd>${u}</dd></dl>`:''}<div class="add">${(o||['']).map(x=>`<button type="button" data-k="${o?n+' '+x:n+' '+v}" data-t="${x||'담기'}"></button>`).join('')}${h?`<a href="${h}" target="_blank" rel="noopener">자세히 보기</a>`:''}</div></article>`).join('')}</div></div>`).join('')}</div></section>`).join('');
-const btns=[...document.querySelectorAll('.add button')],keys=btns.map(b=>b.dataset.k);
+let N=0;
+$('lines').innerHTML=L.map(l=>`<section class="line" id="${l.id}"><div class="in"><header><b lang="en">${l.en}</b><h2>${l.t}</h2><p class="lead">${l.s}</p></header>${l.g.map(([im,alt,ps,ph])=>`<div class="grp"><img${ph?' class="ph"':''} src="img/${im}.webp" alt="${alt}" loading="lazy"><div class="items">${ps.map(([n,v,d,u,o,h])=>`<article class="it"><h3>${n} <small>${v}</small></h3><div class="pr">${priceLine(n,v,o)}</div><p>${d}</p>${u?`<dl><dt>사용방법</dt><dd>${u}</dd></dl>`:''}<div class="add">${(o||['']).map(x=>{const k=o?n+' '+x:n+' '+v,id='q'+(N++);return `<div class="q" data-k="${k}"><label for="${id}">${x||'수량'}</label><button type="button" data-d="-1" aria-label="${k} 하나 빼기">−</button><input id="${id}" type="number" inputmode="numeric" min="0" max="999" value="0"><button type="button" data-d="1" aria-label="${k} 하나 더하기">+</button></div>`}).join('')}${h?`<a href="${h}" target="_blank" rel="noopener">자세히 보기</a>`:''}</div></article>`).join('')}</div></div>`).join('')}</div></section>`).join('');
+const qs=[...document.querySelectorAll('.q')],keys=qs.map(b=>b.dataset.k);
 let c={};try{const s=JSON.parse(localStorage.getItem(K)||'{}');for(const k of keys)if(s[k]>0)c[k]=Math.min(999,s[k]|0)}catch{}
 const list=()=>keys.filter(k=>c[k]);
 const total=()=>list().reduce((a,k)=>a+(P[k]||0)*c[k],0),ask=()=>list().some(k=>!P[k]);
 const text=()=>'[일리아 제품 주문]\n'+(list().map(k=>`${k}: ${c[k]}개`+(P[k]?` (${won(P[k]*c[k])})`:' (가격 문의)')).join('\n')||'제품명과 수량:')+(total()?`\n제품 합계: ${won(total())}`+(ask()?' (가격 문의 제품 제외)':''):'')+'\n받는 분:\n연락처:\n배송지:';
 let inOrder=false;
 function draw(){
-  for(const b of btns){const q=c[b.dataset.k];b.textContent=(b.dataset.t==='담기'?'담기':b.dataset.t+' 담기')+(q?` (${q}개)`:'');b.classList.toggle('on',!!q)}
+  for(const b of qs){const q=c[b.dataset.k]||0,i=b.querySelector('input');if(i!==document.activeElement||+i.value!==q)i.value=q;b.classList.toggle('on',q>0)}
   $('cart').innerHTML=list().map(k=>`<li><span>${k}</span><button type="button" data-d="-1" data-c="${k}" aria-label="${k} 빼기">−</button><b>${c[k]}</b><button type="button" data-d="1" data-c="${k}" aria-label="${k} 더하기">+</button></li>`).join('');
   $('none').hidden=list().length>0;$('tpl').textContent=text();const T=total();$('sum').hidden=!T;$('sum').innerHTML=T?`제품 합계 ${won(T)}<small>${ask()?'가격 문의 제품은 빠진 금액입니다. ':''}${T>=100000?'무료배송 대상입니다.':won(100000-T)+' 더 담으면 무료배송입니다.'}</small>`:'';
-  const n=list().reduce((a,k)=>a+c[k],0);$('barl').textContent=`담은 제품 ${n}개 주문하기`;$('bar').classList.toggle('off',!n||inOrder);
+  const n=list().reduce((a,k)=>a+c[k],0);$('barl').textContent=`${n}개 주문하기${total()?' ('+won(total())+(ask()?' + 문의':'')+')':''}`;$('bar').classList.toggle('off',!n||inOrder);
   try{localStorage.setItem(K,JSON.stringify(c))}catch{}
 }
 function change(k,d){c[k]=Math.max(0,Math.min(999,(c[k]||0)+d));if(!c[k])delete c[k];draw()}
-$('lines').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)change(b.dataset.k,1)});
+$('lines').addEventListener('click',e=>{const b=e.target.closest('.q button');if(b)change(b.parentNode.dataset.k,+b.dataset.d)});
+$('lines').addEventListener('focusin',e=>{if(e.target.matches('.q input'))e.target.select()});
+$('lines').addEventListener('input',e=>{if(!e.target.matches('.q input'))return;const k=e.target.closest('.q').dataset.k,v=Math.max(0,Math.min(999,parseInt(e.target.value,10)||0));if(e.target.value===''){delete c[k];const i=e.target;draw();i.value='';return}c[k]=v;if(!v)delete c[k];draw()});
+$('lines').addEventListener('focusout',e=>{if(e.target.matches('.q input'))e.target.value=c[e.target.closest('.q').dataset.k]||0});
 $('cart').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const {c:k,d}=b.dataset;change(k,+d);[...document.querySelectorAll('#cart button')].find(x=>x.dataset.c===k&&x.dataset.d===d)?.focus()});
 async function copy(){
   try{await navigator.clipboard.writeText(text());$('msg').textContent='주문 내용을 복사했습니다. 카카오톡 채팅창에 붙여넣어 주세요.'}
